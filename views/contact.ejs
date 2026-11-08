@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+
+<main>
+    <h2>Contact Us</h2>
+
+    <p>
+        Have a question about our services?
+        Send us a message using the form below.
+    </p>
+
+    <form action="/contact" method="POST">
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p>
+        <strong>Note:</strong> The contact form is not connected
+        to the backend yet.
+    </p>
+</main>
+
+<%- include("partials/footer") %>

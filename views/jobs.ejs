@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+
+<main>
+    <h2>Mechanic Dashboard</h2>
+
+    <p>View your assigned repair jobs below.</p>
+
+    <h3>Assigned Jobs</h3>
+
+    <table border="1">
+        <tr>
+            <th>Job ID</th>
+            <th>Vehicle</th>
+            <th>Service</th>
+            <th>Drop-off Time</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>2020 Toyota Camry</td>
+            <td>Oil Change</td>
+            <td>Nov 12, 9:00 AM</td>
+            <td>Pending</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>2018 Honda Civic</td>
+            <td>Brake Repair</td>
+            <td>Nov 13, 10:30 AM</td>
+            <td>In Progress</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>2022 Ford Escape</td>
+            <td>Engine Diagnostics</td>
+            <td>Nov 14, 1:00 PM</td>
+            <td>Completed</td>
+        </tr>
+    </table>
+
+    <p>
+        <strong>Note:</strong> These are sample jobs for the website layout.
+        Actual job information will come from the database.
+    </p>
+</main>
+
+<%- include("partials/footer") %>
