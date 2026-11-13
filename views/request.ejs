@@ -47,18 +47,22 @@
         <label for="photo">Upload a Photo (optional):</label>
         <input type="file" id="photo" name="photo" accept="image/*">
 
-        <label for="mechanic">Preferred Mechanic:</label>
-        <select id="mechanic" name="mechanic">
-            <option value="">No Preference</option>
-            <option value="1">Mechanic 1</option>
-            <option value="2">Mechanic 2</option>
-            <option value="3">Mechanic 3</option>
-        </select>
+        <label for="urgent">
+            <input type="checkbox" id="urgent" name="urgent" value="yes">
+            Urgent Repair
+        </label>
 
         <label for="dropoff">Preferred Drop-off Date and Time:</label>
         <input type="datetime-local" id="dropoff" name="dropoff" required>
 
-        <button type="submit">Submit Repair Request</button>
+        <p id="request-status">
+            Online repair requests are being connected.
+            Submission is not available yet.
+        </p>
+
+        <button type="submit" disabled aria-describedby="request-status">
+            Submit Repair Request
+        </button>
 
     </form>
 </main>

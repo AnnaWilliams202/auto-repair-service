@@ -19,11 +19,19 @@ header h1 {
 }
 
 /* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 12px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 nav a:hover {
@@ -67,6 +75,13 @@ input, select, textarea {
     box-sizing: border-box;
     border: 1px solid #ccc;
     border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #e63946;
+    outline-offset: 1px;
 }
 
 textarea {
@@ -82,10 +97,17 @@ button {
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background-color: #c92a36;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
 }
 
 /* Tables */
@@ -111,4 +133,48 @@ footer {
     color: white;
     padding: 15px;
     text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 12px 16px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    main {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+}
+/* Urgent Repair checkbox */
+input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin: 0 8px 0 0;
+    padding: 0;
+    vertical-align: middle;
+}
+
+label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+label:has(input[type="checkbox"]) input {
+    margin: 0;
 }
