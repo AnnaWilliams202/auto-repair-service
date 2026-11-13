@@ -1,0 +1,46 @@
+<%- include("partials/header") %>
+
+<main>
+    <h2>Log In</h2>
+    <p>Access your Auto Repair Service account.</p>
+
+    <form>
+        <label for="role">Account Type</label>
+        <select id="role" name="role" required>
+            <option value="">Select your account type</option>
+            <option value="customer">Customer</option>
+            <option value="mechanic">Mechanic</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            maxlength="100"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+        >
+
+        <p id="login-status">
+            Login is being connected. Account access is not available yet.
+        </p>
+
+        <button type="submit" disabled aria-describedby="login-status">
+            Log In
+        </button>
+    </form>
+    <p>New customer? <a href="/register">Create an account</a>.</p>
+</main>
+
+<%- include("partials/footer") %>

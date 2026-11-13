@@ -46,6 +46,16 @@ app.get("/confirmation", (req, res) => {
     res.render("confirmation");
 });
 
+// Login page
+app.get("/login", (req, res) => {
+    res.render("login");
+});
+
+// Customer registration page
+app.get("/register", (req, res) => {
+    res.render("register");
+});
+
 // Database Tests
 
 // Simply renders our vehicles table
