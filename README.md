@@ -5,73 +5,182 @@ CSC 330 - Software Design & Development
 ## Project Description
 
 This project is a website for a single auto repair shop.
-Customers can view mechanical services and submit repair
-requests online. Mechanics will be able to view their
-assigned repair jobs.
+
+Customers can view repair services, create accounts, and
+request vehicle repairs. Mechanics will be able to view
+their assigned jobs, while administrators will manage
+repair requests and mechanic assignments.
+
+The project is currently under development.
 
 ## Technologies
 
 - HTML, CSS, JavaScript
 - Node.js and Express
 - EJS
-- PostgreSQL (planned)
+- PostgreSQL
 
 ## Team Responsibilities
 
-Anna Williams - Frontend Development
+### Anna Williams - Frontend Development
 
 - Website layout and design
 - EJS pages and forms
 - CSS and client-side JavaScript
 - Frontend integration
 
-Esteban Reyes - Database Development
+### Esteban Reyes - Database Development
 
 - PostgreSQL database
 - Tables and relationships
-- Database queries
+- Database connection
+- Database queries and test data
 
-Miguel Guzman-Melendez - Backend Development
+### Miguel Guzman-Melendez - Backend Development
 
 - Express API endpoints
 - Form submission
 - Authentication and job assignments
 - Email notifications
+- Backend integration
 
 ## Current Progress
 
-Frontend pages and basic styling created.
-Express server and page routes working.
-Repair request and contact forms are layouts only.
+### Frontend
+
+- Homepage, About, Services, and Contact pages created
+- Repair Request form created
+- Urgent Repair option added
+- Login and Customer Registration pages created
+- Account Type dropdown removed from Login
+- Mechanic Dashboard layout created with sample jobs
+- Navigation and CSS styling improved
+- Responsive navigation added
+
+### Backend
+
+- Express server and EJS page routes working
+- Database connection integrated
+- Database health-check endpoint implemented
+- Vehicle data API endpoint implemented
+- Login and registration backend functionality in progress
+- Repair request submission not yet connected
+
+### Database
+
+- PostgreSQL schema created with eight tables
+- Tables and relationships defined
+- Sample test data provided
+- Database connection tested successfully
+- Vehicle records retrieved successfully through the API
 
 ## Remaining Work
 
-- Connect forms to the backend
-- Create and connect PostgreSQL database
-- Add authentication and job assignments
+- Connect Login and Registration forms to authentication
+- Connect Repair Request form to the backend
+- Implement administrator job assignments
+- Display actual assigned jobs for mechanics
 - Implement email notifications
-- Test the complete application
+- Align database fields with Repair Request form
+- Complete integration testing
 
-## NodeJS Modules 
+## Node.js Modules
 
-- express (Framework)
-- pg (PostgreSQL) 
-- dotenv (Environmental Varaibles)
+- express - Web framework
+- ejs - Template engine
+- pg - PostgreSQL connection
+- dotenv - Environment variables
 
 ## External Requirements
 
+- Node.js
 - PostgreSQL
 
-## How to Run 
+## How to Run
 
-After setting up PostgreSQL with the correct environment variables
+### 1. Install Dependencies
 
-- Install the required nodejs modules 
-- Run `psql -U postgres`
-- Create the database with `CREATE DATABASE shop_db`
-- Connect to the database with `\c shop_db`
-- Run schema.sql which builds the tables with `\i database/schema.sql` (from project root)
-- Run test_data.sql which seeds the database with test data `\i database/test_data.sql` (from project root)
-- Finally run application from root with `npm run`
-- If you need to restart the database, run `\i database/drop_everything.sql` (from project root) to drop all tables and data
+From the project root:
 
+npm install
+
+### 2. Set Up PostgreSQL
+
+Connect to PostgreSQL:
+
+psql -U postgres
+
+Create the database:
+
+CREATE DATABASE shop_db;
+
+Connect to the database:
+
+\c shop_db
+
+Create the database tables:
+
+\i database/schema.sql
+
+Load sample data:
+
+\i database/test_data.sql
+
+Run the SQL file commands from the project root.
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+Add the following variables:
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_postgresql_password
+DB_NAME=shop_db
+
+The `.env` file is excluded from GitHub through `.gitignore`.
+
+### 4. Start the Application
+
+From the project root:
+
+node app.js
+
+Open the website:
+
+http://localhost:3000
+
+### 5. Test the Database Connection
+
+Database health check:
+
+http://localhost:3000/db/health
+
+Expected result:
+
+{"status":"ok","database":true}
+
+Vehicle data API:
+
+http://localhost:3000/api/db_test
+
+This endpoint returns sample vehicle records
+stored in PostgreSQL.
+
+Database test page:
+
+http://localhost:3000/db/db_test
+
+## Notes
+
+- Login and Registration forms are currently disabled
+  until authentication is implemented.
+- Repair Request submission is currently disabled
+  until backend integration is complete.
+- Mechanic Dashboard currently displays sample data.
+- Database test records are for development purposes.
+- The database/drop_everything.sql script deletes all
+  database tables and their data. Use only when a full
+  database reset is intended.
