@@ -57,36 +57,6 @@ app.get("/register", (req, res) => {
     res.render("register");
 });
 
-// Database Tests
-
-// Simply renders our vehicles table
-app.get("/db/db_test", (req, res) => { 
-    res.render("db_test"); 
-});
-
-// Our actual api endpoint that makes the SQL query
-app.get("/api/db_test", async (req, res) => {
-  try {
-    const result = await pool.query(` 
-      SELECT * FROM vehicles`);
-    res.json(result.rows);
-  } catch (err) {
-    console.log(err);
-  }
-});
-
-// Checks database connection 
-app.get("/db/health", async (req, res) => {
-  try {
-    const result = await pool.query('SELECT 1 AS ok');
-    res.json({ status: 'ok', database: result.rows[0].ok === 1 });
-  } catch (err) {
-    console.error('Health check failed:', err.message);
-    res.status(500).json({ status: 'error', message: err.message });
-  }
-  
-});
-
 // Create a customer account
 app.post("/register", async (req, res) => {
     const body = req.body || {};
@@ -199,6 +169,37 @@ app.post("/register", async (req, res) => {
         }
     }
 });
+
+// Database Tests
+
+// Simply renders our vehicles table
+app.get("/db/db_test", (req, res) => { 
+    res.render("db_test"); 
+});
+
+// Our actual api endpoint that makes the SQL query
+app.get("/api/db_test", async (req, res) => {
+  try {
+    const result = await pool.query(` 
+      SELECT * FROM vehicles`);
+    res.json(result.rows);
+  } catch (err) {
+    console.log(err);
+  }
+});
+
+// Checks database connection 
+app.get("/db/health", async (req, res) => {
+  try {
+    const result = await pool.query('SELECT 1 AS ok');
+    res.json({ status: 'ok', database: result.rows[0].ok === 1 });
+  } catch (err) {
+    console.error('Health check failed:', err.message);
+    res.status(500).json({ status: 'error', message: err.message });
+  }
+});
+
+
 
 app.use((req, res) => {
     res.status(404).render("404");

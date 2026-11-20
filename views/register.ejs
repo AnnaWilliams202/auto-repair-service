@@ -4,7 +4,11 @@
     <h2>Create a Customer Account</h2>
     <p>Register to request repairs and track your vehicle’s service.</p>
 
-    <form>
+    <% if (typeof error !== "undefined" && error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/register" method="POST">
         <label for="name">Full Name</label>
         <input
             type="text"
@@ -50,8 +54,15 @@
             id="password"
             name="password"
             autocomplete="new-password"
+            minlength="12"
+            aria-describedby="password-help"
             required
         >
+
+        <p id="password-help">
+            Use at least 12 characters.
+            Passwords can contain up to 72 bytes.
+        </p>
 
         <label for="confirm-password">Confirm Password</label>
         <input
@@ -59,20 +70,11 @@
             id="confirm-password"
             name="confirmPassword"
             autocomplete="new-password"
+            minlength="12"
             required
         >
 
-        <p id="registration-status">
-            Registration is being connected. Account creation is not available yet.
-        </p>
-
-        <button
-            type="submit"
-            disabled
-            aria-describedby="registration-status"
-        >
-            Create Account
-        </button>
+        <button type="submit">Create Account</button>
     </form>
 
     <p>Already have an account? <a href="/login">Log in</a>.</p>
