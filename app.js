@@ -3,6 +3,7 @@ const bcrypt = require("bcrypt");
 const express = require("express");
 const pool = require('./public/js/db');
 const path = require("path");
+const session = require("express-session");
 
 const app = express();
 const PORT = 3000;
@@ -14,9 +15,52 @@ app.set("views", path.join(__dirname, "views"));
 // Serve CSS, images, and JavaScript files
 app.use(express.static(path.join(__dirname, "public")));
 
-// Parsing form data
+// Parse form data and JSON
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Configure sessions
+if (!process.env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET is missing from .env");
+}
+
+app.use(session({
+    name: "shop.sid",
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 1000 * 60 * 60 * 2
+    }
+}));
+
+
+// Make the current user available to EJS pages
+app.use((req, res, next) => {
+    res.locals.currentUser = req.session.user || null;
+    next();
+});
+
+// Restrict pages to specific account roles
+function requireRole(...allowedRoles) {
+    return (req, res, next) => {
+        if (!req.session.user) {
+            return res.redirect("/login");
+        }
+
+        if (!allowedRoles.includes(req.session.user.role)) {
+            return res.status(403).send(
+                "You do not have permission to access this page."
+            );
+        }
+
+        next();
+    };
+}
+
 
 // Homepage
 app.get("/", (req, res) => {
@@ -35,11 +79,11 @@ app.get("/services", (req, res) => {
     res.render("services");
 });
 
-app.get("/request", (req, res) => {
+app.get("/request", requireRole("customer"), (req, res) => {
     res.render("request");
 });
 
-app.get("/jobs", (req, res) => {
+app.get("/jobs", requireRole("mechanic", "admin"), (req, res) => {
     res.render("jobs");
 });
 
@@ -52,6 +96,112 @@ app.get("/login", (req, res) => {
     res.render("login");
 });
 
+// Process customer login
+app.post("/login", async (req, res) => {
+    const body = req.body || {};
+
+    const username = typeof body.username === "string"
+        ? body.username.trim()
+        : "";
+
+    const password = typeof body.password === "string"
+        ? body.password
+        : "";
+
+    const loginError = (status, message) => {
+        return res.status(status).render("login", {
+            error: message
+        });
+    };
+
+    if (
+        !username ||
+        username.length > 100 ||
+        !password ||
+        Buffer.byteLength(password, "utf8") > 72
+    ) {
+        return loginError(400, "Enter a valid username and password.");
+    }
+
+    try {
+        const result = await pool.query(
+            `SELECT c.customer_id, c.name,
+                    cc.username, cc.password_hash
+             FROM customers c
+             JOIN customer_credentials cc
+                 ON c.customer_id = cc.customer_id
+             WHERE cc.username = $1`,
+            [username]
+        );
+
+        const customer = result.rows[0];
+
+        if (!customer) {
+            return loginError(401, "Invalid username or password.");
+        }
+
+        const passwordMatches = await bcrypt.compare(
+            password,
+            customer.password_hash
+        );
+
+        if (!passwordMatches) {
+            return loginError(401, "Invalid username or password.");
+        }
+
+        await pool.query(
+            `UPDATE customer_credentials
+             SET last_login = CURRENT_TIMESTAMP
+             WHERE customer_id = $1`,
+            [customer.customer_id]
+        );
+
+        // Replace any previous session after successful login
+        req.session.regenerate((err) => {
+            if (err) {
+                console.error("Session creation failed:", err.message);
+                return loginError(500, "Unable to log in. Please try again.");
+            }
+
+            req.session.user = {
+                id: customer.customer_id,
+                name: customer.name,
+                username: customer.username,
+                role: "customer"
+            };
+
+            req.session.save((err) => {
+                if (err) {
+                    console.error("Session save failed:", err.message);
+                    req.session.destroy(() => {});
+                    return loginError(500, "Unable to log in. Please try again.");
+                }
+
+                return res.redirect("/");
+            });
+        });
+    } catch (err) {
+        console.error("Login failed:", err.message);
+        return loginError(500, "Unable to log in. Please try again.");
+    }
+});
+
+// Check the current login session
+app.get("/api/me", (req, res) => {
+    res.set("Cache-Control", "no-store");
+
+    if (!req.session.user) {
+        return res.status(401).json({
+            loggedIn: false
+        });
+    }
+
+    return res.json({
+        loggedIn: true,
+        user: req.session.user
+    });
+});
+
 // Customer registration page
 app.get("/register", (req, res) => {
     res.render("register");
@@ -59,6 +209,13 @@ app.get("/register", (req, res) => {
 
 // Create a customer account
 app.post("/register", async (req, res) => {
+    console.log("Registration POST received");
+
+    res.on("finish", () => {
+    console.log("Registration response:", res.statusCode);
+    console.log("Redirect:", res.getHeader("location") || "none");
+});
+
     const body = req.body || {};
 
     const name = typeof body.name === "string"
@@ -89,12 +246,12 @@ app.post("/register", async (req, res) => {
         return showError(400, "Enter a name of up to 100 characters.");
     }
 
-    if (
-        email.length > 255 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
-        return showError(400, "Enter a valid email address.");
-    }
+if (
+    email.length > 255 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+) {
+    return showError(400, "Enter a valid email address.");
+}
 
     if (phone.length > 20) {
         return showError(400, "Phone numbers can contain up to 20 characters.");
@@ -201,6 +358,29 @@ app.get("/db/health", async (req, res) => {
 
 
 
+// End the login session
+app.post("/logout", (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error("Logout failed:", err.message);
+
+            return res.status(500).send(
+                "Unable to log out. Please try again."
+            );
+        }
+
+        res.clearCookie("shop.sid", {
+            path: "/",
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production"
+        });
+
+        return res.redirect("/login");
+    });
+});
+
+// Handle unknown routes
 app.use((req, res) => {
     res.status(404).render("404");
 });

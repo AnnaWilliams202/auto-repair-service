@@ -4,7 +4,7 @@
     <h2>Log In</h2>
     <p>Access your Auto Repair Service account.</p>
 
-    <form>
+    <form action="/login" method="POST">
         <label for="username">Username</label>
         <input
             type="text"
@@ -24,13 +24,11 @@
             required
         >
 
-        <p id="login-status">
-            Login is being connected. Account access is not available yet.
-        </p>
+        <% if (typeof error !== "undefined" && error) { %>
+            <p role="alert"><%= error %></p>
+        <% } %>
 
-        <button type="submit" disabled aria-describedby="login-status">
-            Log In
-        </button>
+        <button type="submit">Log In</button>
     </form>
 
     <p>New customer? <a href="/register">Create an account</a>.</p>
