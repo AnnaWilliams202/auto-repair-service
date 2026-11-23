@@ -90,6 +90,8 @@ The project is currently under development.
 - ejs - Template engine
 - pg - PostgreSQL connection
 - dotenv - Environment variables
+- bcrypt - Encryption
+- multer - File upload
 
 ## External Requirements
 
