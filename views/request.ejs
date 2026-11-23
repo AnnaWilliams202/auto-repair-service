@@ -44,8 +44,6 @@
         <label for="description">Describe the Problem:</label>
         <textarea id="description" name="description" required></textarea>
 
-        <label for="photo">Upload a Photo (optional):</label>
-        <input type="file" id="photo" name="photo" accept="image/*">
 
         <label for="urgent">
             <input type="checkbox" id="urgent" name="urgent" value="yes">
@@ -55,15 +53,10 @@
         <label for="dropoff">Preferred Drop-off Date and Time:</label>
         <input type="datetime-local" id="dropoff" name="dropoff" required>
 
-        <p id="request-status">
-            Online repair requests are being connected.
-            Submission is not available yet.
-        </p>
+        <label for="photo">Upload a Photo (optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
 
-        <button type="submit" disabled aria-describedby="request-status">
-            Submit Repair Request
-        </button>
-
+        <button type="submit">Submit Repair Request</button>
     </form>
 </main>
 

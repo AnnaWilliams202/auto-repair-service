@@ -68,57 +68,65 @@ INSERT INTO repair_requests (
     issue,
     dropoff_time,
     photo_path,
-    status
+    status,
+    urgent
 )
 VALUES
 (1, 1, 1,
  'Engine makes a rattling noise during acceleration.',
  '2026-11-02 08:30:00',
  '/uploads/repairs/engine_noise.jpg',
- 'completed'),
+ 'completed',
+ True),
 
 (2, 2, 2,
  'Brake pads need replacement. Squeaking when stopping.',
  '2026-11-03 09:00:00',
  '/uploads/repairs/brakes.jpg',
- 'completed'),
+ 'completed',
+ True),
 
 (3, 3, 3,
  'Check engine light is on and vehicle idles roughly.',
  '2026-11-05 10:15:00',
  '/uploads/repairs/check_engine.jpg',
- 'in_progress'),
+ 'in_progress',
+ False),
 
 (4, 4, 1,
  'Air conditioning is blowing warm air.',
  '2026-11-06 08:45:00',
  NULL,
- 'in_progress'),
+ 'in_progress',
+ True),
 
 (5, 5, NULL,
  'Transmission is slipping between gears.',
  '2026-11-10 11:00:00',
  '/uploads/repairs/transmission.jpg',
- 'pending'),
+ 'pending', 
+ False),
 
 (6, 6, 2,
  'Battery keeps dying overnight.',
  '2026-11-09 09:30:00',
  NULL,
- 'in_progress'),
+ 'in_progress',
+ False),
 
 (7, 7, NULL,
  'Oil change and tire rotation requested.',
  '2026-11-12 08:00:00',
  NULL,
- 'pending'),
+ 'pending',
+ True),
 
 (8, 1, 3,
  'Steering wheel vibrates at highway speeds.',
  '2026-11-11 13:00:00',
  '/uploads/repairs/steering.jpg',
- 'pending');
-
+ 'pending',
+ True);
 
 -- ============================================
 -- CUSTOMER CREDENTIALS

@@ -3,6 +3,8 @@ const bcrypt = require("bcrypt");
 const express = require("express");
 const pool = require('./public/js/db');
 const path = require("path");
+const multer = require("multer");
+const { randomUUID } = require("node:crypto");
 
 const app = express();
 const PORT = 3000;
@@ -170,7 +172,123 @@ app.post("/register", async (req, res) => {
     }
 });
 
-// Database Tests
+// Database
+
+const uploadRepairPhoto = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 5 * 1024 * 1024,
+        files: 1,
+        fields: 10
+    }
+}).single("photo");
+
+app.post("/request", (req, res, next) => {
+    uploadRepairPhoto(req, res, (err) => {
+        if (err?.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).send("Choose a photo that is 5 MB or smaller.");
+        }
+
+        if (err) {
+            return res.status(400).send("Unable to read the repair form.");
+        }
+
+        return next();
+    });
+}, async (req, res) => {
+    const body = req.body || {};
+    const field = (name) =>
+        typeof body[name] === "string" ? body[name].trim() : "";
+
+    const name = field("name");
+    const email = field("email").toLowerCase();
+    const phone = field("phone");
+    const make = field("make");
+    const model = field("model");
+    const year = Number(field("year"));
+    const issue = field("issue");
+    const description = field("description");
+    const dropoff = field("dropoff");
+    const urgent = body.urgent === "yes";
+
+    const services = [
+        "Oil Change",
+        "Brake Repair",
+        "Engine Diagnostics",
+        "Tire Service",
+        "Other"
+    ];
+
+    if (
+        !name || name.length > 100 ||
+        email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !phone || phone.length > 20
+    ) {
+        return res.status(400).send("Enter a valid name, email, and phone number.");
+    }
+
+    if (
+        !make || make.length > 50 ||
+        !model || model.length > 50 ||
+        !Number.isInteger(year) || year < 1886 || year > 9999 ||
+        !services.includes(issue) ||
+        !description ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dropoff)
+    ) {
+        return res.status(400).send("Enter valid vehicle and repair details.");
+    }
+
+    const photoPath = req.file ? `/test-uploads/${randomUUID()}` : null;
+    let client;
+
+    try {
+        client = await pool.connect();
+        await client.query("BEGIN");
+
+        const customer = await client.query(
+            `INSERT INTO customers (name, email, phone)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (email) DO NOTHING
+             RETURNING customer_id`,
+            [name, email, phone]
+        );
+
+        if (customer.rowCount === 0) {
+            await client.query("ROLLBACK");
+            return res.status(409).send("Use a new test email for this repair request.");
+        }
+
+        const vehicle = await client.query(
+            `INSERT INTO vehicles (customer_id, make, model, year)
+             VALUES ($1, $2, $3, $4)
+             RETURNING vehicle_id`,
+            [customer.rows[0].customer_id, make, model, year]
+        );
+
+        await client.query(
+            `INSERT INTO repair_requests
+                (vehicle_id, issue, description, dropoff_time, status, urgent, photo_path)
+             VALUES ($1, $2, $3, $4::timestamp, 'pending', $5, $6)`,
+            [vehicle.rows[0].vehicle_id, issue, description, dropoff, urgent, photoPath]
+        );
+
+        await client.query("COMMIT");
+        return res.redirect(303, "/confirmation");
+    } catch (err) {
+        if (client) {
+            await client.query("ROLLBACK").catch(() => {});
+        }
+
+        if (err.code === "22007" || err.code === "22008") {
+            return res.status(400).send("Enter a valid drop-off date and time.");
+        }
+
+        console.error("Repair request failed:", err.message);
+        return res.status(500).send("Unable to save the repair request. Please try again.");
+    } finally {
+        client?.release();
+    }
+});
 
 // Simply renders our vehicles table
 app.get("/db/db_test", (req, res) => { 
@@ -198,8 +316,6 @@ app.get("/db/health", async (req, res) => {
     res.status(500).json({ status: 'error', message: err.message });
   }
 });
-
-
 
 app.use((req, res) => {
     res.status(404).render("404");

@@ -35,9 +35,11 @@ CREATE TABLE IF NOT EXISTS repair_requests (
     vehicle_id INTEGER NOT NULL,
     mechanic_id INTEGER,
     issue TEXT NOT NULL,
+    description TEXT NOT NULL,
     dropoff_time TIMESTAMP,
     photo_path VARCHAR(500),
     status VARCHAR(30) NOT NULL,
+    urgent BOOL,
 
     CONSTRAINT fk_repair_vehicle
         FOREIGN KEY (vehicle_id)
