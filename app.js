@@ -132,7 +132,7 @@ app.post("/login", async (req, res) => {
              FROM customers c
              JOIN customer_credentials cc
                  ON c.customer_id = cc.customer_id
-             WHERE cc.username = $1`,
+             WHERE cc.username = $1 OR c.email = $1`,
             [username]
         );
 
