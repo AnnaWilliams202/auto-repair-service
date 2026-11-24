@@ -4,6 +4,12 @@
     <h2>Log In</h2>
     <p>Access your Auto Repair Service account.</p>
 
+    <% if (typeof error !== "undefined" && error) { %>
+        <p role="alert" style="color: red;">
+            <%= error %>
+        </p>
+    <% } %>
+
     <form action="/login" method="POST">
         <label for="username">Username</label>
         <input
@@ -24,14 +30,13 @@
             required
         >
 
-        <% if (typeof error !== "undefined" && error) { %>
-            <p role="alert"><%= error %></p>
-        <% } %>
-
         <button type="submit">Log In</button>
     </form>
 
-    <p>New customer? <a href="/register">Create an account</a>.</p>
+    <p>
+        New customer?
+        <a href="/register">Create an account</a>.
+    </p>
 </main>
 
 <%- include("partials/footer") %>

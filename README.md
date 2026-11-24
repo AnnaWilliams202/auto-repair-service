@@ -186,3 +186,24 @@ http://localhost:3000/db/db_test
 - The database/drop_everything.sql script deletes all
   database tables and their data. Use only when a full
   database reset is intended.
+
+
+## Required Setup for Each Team Member
+
+Each team member must generate their own session secret for local development
+and add it to their local `.env` file as `SESSION_SECRET`.
+
+1. Open the project terminal in VS Code and run:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+2. Copy the random string that appears.
+
+3. Open .env and add:
+
+SESSION_SECRET=paste_your_generated_string_here
+
+## Why Is This Needed?
+
+Our app uses sessions to remember who is logged in. 
+The session secret signs the session cookie so Express can detect if someone has altered it. 
+This helps protect login sessions.

@@ -340,7 +340,7 @@ const uploadRepairPhoto = multer({
     }
 }).single("photo");
 
-app.post("/request", (req, res, next) => {
+app.post("/request", requireRole("customer"), (req, res, next) => {
     uploadRepairPhoto(req, res, (err) => {
         if (err?.code === "LIMIT_FILE_SIZE") {
             return res.status(413).send("Choose a photo that is 5 MB or smaller.");
@@ -402,25 +402,15 @@ app.post("/request", (req, res, next) => {
         client = await pool.connect();
         await client.query("BEGIN");
 
-        const customer = await client.query(
-            `INSERT INTO customers (name, email, phone)
-             VALUES ($1, $2, $3)
-             ON CONFLICT (email) DO NOTHING
-             RETURNING customer_id`,
-            [name, email, phone]
-        );
+// Connect the vehicle to the logged in customer
+const customerId = req.session.user.id;
 
-        if (customer.rowCount === 0) {
-            await client.query("ROLLBACK");
-            return res.status(409).send("Use a new test email for this repair request.");
-        }
-
-        const vehicle = await client.query(
-            `INSERT INTO vehicles (customer_id, make, model, year)
-             VALUES ($1, $2, $3, $4)
-             RETURNING vehicle_id`,
-            [customer.rows[0].customer_id, make, model, year]
-        );
+const vehicle = await client.query(
+    `INSERT INTO vehicles (customer_id, make, model, year)
+     VALUES ($1, $2, $3, $4)
+     RETURNING vehicle_id`,
+    [customerId, make, model, year]
+);
 
         await client.query(
             `INSERT INTO repair_requests
