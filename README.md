@@ -141,6 +141,7 @@ DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=your_postgresql_password
 DB_NAME=shop_db
+SESSION_SECRET=your_session_secret_from_last_step
 
 The `.env` file is excluded from GitHub through `.gitignore`.
 
