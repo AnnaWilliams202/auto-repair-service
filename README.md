@@ -360,6 +360,40 @@ This helps protect login sessions.
 
 Do not share session secrets or commit them to GitHub.
 
+
+## Contact Form Email
+
+The contact form uses Nodemailer to send messages to the shop and automatic confirmation emails to visitors.
+
+The page displays sending, success, and error messages.
+
+### Setup
+
+1. Pull the latest code and run:
+
+   ```bash
+   npm install
+   ```
+
+2. To test email locally, add these settings to your existing `.env` file:
+
+   ```env
+   EMAIL_HOST=smtp.gmail.com
+   EMAIL_PORT=587
+   EMAIL_USER=youraddress@gmail.com
+   EMAIL_PASS=your_google_app_password
+   EMAIL_FROM=youraddress@gmail.com
+   EMAIL_TO=youraddress@gmail.com
+   ```
+
+3. Generate a Google app password using the same Gmail account listed in `EMAIL_USER`. 
+Use that app password for `EMAIL_PASS`.
+
+4. Save `.env` and restart the server with `npm start`.
+
+
+
+
 ## Notes
 
 - Customer Login and Registration forms are active.
