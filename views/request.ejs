@@ -1,63 +1,135 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Request a Repair</h2>
+<main class="repair-page">
 
-    <p>Fill out the form below to request service for your vehicle.</p>
+    <section class="repair-heading">
+        <h2>Request a Repair</h2>
+        <p>
+            Tell us about your vehicle and the service you need.
+        </p>
+    </section>
 
-    <form action="/request" method="POST" enctype="multipart/form-data">
+    <form action="/request" method="POST"
+          enctype="multipart/form-data"
+          class="repair-form">
 
-        <h3>Customer Information</h3>
+        <!-- Customer Information -->
+        <section class="repair-section">
 
-        <label for="name">Full Name:</label>
-        <input type="text" id="name" name="name" required>
+            <h3>Customer Information</h3>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
+            <div class="repair-grid">
 
-        <label for="phone">Phone:</label>
-        <input type="tel" id="phone" name="phone" required>
+                <div class="full-field">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name"
+                           name="name" required>
+                </div>
 
-        <h3>Vehicle Information</h3>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email"
+                           name="email" required>
+                </div>
 
-        <label for="make">Make:</label>
-        <input type="text" id="make" name="make" required>
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone"
+                           name="phone" required>
+                </div>
 
-        <label for="model">Model:</label>
-        <input type="text" id="model" name="model" required>
+            </div>
 
-        <label for="year">Year:</label>
-        <input type="number" id="year" name="year" required>
+        </section>
 
-        <h3>Repair Details</h3>
+        <!-- Vehicle Information -->
+        <section class="repair-section">
 
-        <label for="issue">Type of Service:</label>
-        <select id="issue" name="issue" required>
-            <option value="">Select Service</option>
-            <option value="Oil Change">Oil Change</option>
-            <option value="Brake Repair">Brake Repair</option>
-            <option value="Engine Diagnostics">Engine Diagnostics</option>
-            <option value="Tire Service">Tire Service</option>
-            <option value="Other">Other</option>
-        </select>
+            <h3>Vehicle Information</h3>
 
-        <label for="description">Describe the Problem:</label>
-        <textarea id="description" name="description" required></textarea>
+            <div class="vehicle-grid">
 
+                <div>
+                    <label for="make">Make:</label>
+                    <input type="text" id="make"
+                           name="make" required>
+                </div>
 
-        <label for="urgent">
-            <input type="checkbox" id="urgent" name="urgent" value="yes">
-            Urgent Repair
-        </label>
+                <div>
+                    <label for="model">Model:</label>
+                    <input type="text" id="model"
+                           name="model" required>
+                </div>
 
-        <label for="dropoff">Preferred Drop-off Date and Time:</label>
-        <input type="datetime-local" id="dropoff" name="dropoff" required>
+                <div>
+                    <label for="year">Year:</label>
+                    <input type="number" id="year"
+                           name="year" required>
+                </div>
 
-        <label for="photo">Upload a Photo (optional)</label>
-        <input type="file" id="photo" name="photo" accept="image/*">
+            </div>
 
-        <button type="submit">Submit Repair Request</button>
+        </section>
+
+        <!-- Repair Details -->
+        <section class="repair-section">
+
+            <h3>Repair Details</h3>
+
+            <label for="issue">Type of Service:</label>
+
+            <select id="issue" name="issue" required>
+                <option value="">Select Service</option>
+                <option value="Oil Change">Oil Change</option>
+                <option value="Brake Repair">Brake Repair</option>
+                <option value="Engine Diagnostics">Engine Diagnostics</option>
+                <option value="Tire Service">Tire Service</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Describe the Problem:</label>
+
+            <textarea id="description"
+                      name="description" required></textarea>
+
+            <label for="urgent" class="urgent-option">
+                <input type="checkbox" id="urgent"
+                       name="urgent" value="yes">
+                Urgent Repair
+            </label>
+
+            <div class="repair-grid">
+
+                <div>
+                    <label for="dropoff">
+                        Preferred Drop-off Date and Time:
+                    </label>
+
+                    <input type="datetime-local" id="dropoff"
+                           name="dropoff" required>
+                </div>
+
+                <div>
+                    <label for="photo">
+                        Upload a Photo (optional)
+                    </label>
+
+                    <input type="file" id="photo"
+                           name="photo" accept="image/*">
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="repair-submit">
+            <button type="submit">
+                Submit Repair Request
+            </button>
+        </div>
+
     </form>
+
 </main>
 
 <%- include("partials/footer") %>

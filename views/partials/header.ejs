@@ -17,8 +17,29 @@
         <a href="/services">Services</a>
         <a href="/request">Request Repair</a>
         <a href="/contact">Contact</a>
-        <a href="/jobs">Mechanic Jobs</a>
-        <a href="/login">Log In</a>
-        <a href="/register">Create Account</a>
+
+        <% if (currentUser) { %>
+
+            <% if (currentUser.role === "mechanic" || currentUser.role === "admin") { %>
+                <a href="/jobs">Mechanic Jobs</a>
+            <% } %>
+
+            <span class="user-name">
+                Welcome, <%= currentUser.name %>
+            </span>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit" class="logout-button">
+                    Log Out
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <a href="/login">Log In</a>
+            <a href="/register">Create Account</a>
+
+        <% } %>
+
     </nav>
 </header>

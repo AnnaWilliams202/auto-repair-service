@@ -1,28 +1,120 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Our Services</h2>
+<main class="services-page">
 
-    <p>
-        We offer a variety of maintenance and mechanical
-        repair services to keep your vehicle running safely.
-    </p>
+    <section class="services-heading">
+        <h2>Our Services</h2>
 
-    <h3>Oil Changes</h3>
-    <p>Regular oil changes help keep your engine running smoothly.</p>
+        <p>
+            Professional maintenance and mechanical repairs
+            to keep your vehicle safe and reliable.
+        </p>
+    </section>
 
-    <h3>Brake Repairs</h3>
-    <p>We inspect and repair brakes to help keep your vehicle safe.</p>
+    <section class="services-list">
 
-    <h3>Engine Diagnostics</h3>
-    <p>We identify engine problems and recommend necessary repairs.</p>
+        <div class="service-detail">
 
-    <h3>Tire Services</h3>
-    <p>We provide tire inspections, rotations, and replacements.</p>
+            <img src="/images/oil-change.jpeg"
+                 alt="Engine oil change">
 
-    <p>
-        <a href="/request">Request a Repair</a>
-    </p>
+            <div class="service-description">
+                <h3>Oil Changes</h3>
+
+                <p>
+                    Regular oil changes help protect your engine,
+                    reduce wear, and maintain vehicle performance.
+                </p>
+
+                <ul>
+                    <li>Engine oil replacement</li>
+                    <li>Oil filter replacement</li>
+                    <li>Fluid level inspection</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="service-detail">
+
+            <img src="/images/brake-repair.jpeg"
+                 alt="Automotive brake repair">
+
+            <div class="service-description">
+                <h3>Brake Repairs</h3>
+
+                <p>
+                    We inspect and repair braking systems
+                    to help ensure safe and reliable stopping.
+                </p>
+
+                <ul>
+                    <li>Brake system inspection</li>
+                    <li>Brake pad replacement</li>
+                    <li>Brake rotor inspection</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="service-detail">
+
+            <img src="/images/diagnostics.jpeg"
+                 alt="Engine diagnostic inspection">
+
+            <div class="service-description">
+                <h3>Engine Diagnostics</h3>
+
+                <p>
+                    We identify engine problems and recommend
+                    repairs based on the condition of your vehicle.
+                </p>
+
+                <ul>
+                    <li>Check engine light inspection</li>
+                    <li>Computer diagnostics</li>
+                    <li>Engine performance evaluation</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="service-detail">
+
+            <img src="/images/tire-service.jpeg"
+                 alt="Automotive tire service">
+
+            <div class="service-description">
+                <h3>Tire Services</h3>
+
+                <p>
+                    Proper tire maintenance improves vehicle
+                    safety, handling, and driving performance.
+                </p>
+
+                <ul>
+                    <li>Tire condition inspection</li>
+                    <li>Tire rotation</li>
+                    <li>Tire replacement</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="services-action">
+
+        <h2>Ready to Schedule Your Service?</h2>
+
+        <p>Submit a repair request and let us know how we can help.</p>
+
+        <a href="/request" class="primary-button">
+            Request a Repair
+        </a>
+
+    </section>
+
 </main>
 
 <%- include("partials/footer") %>

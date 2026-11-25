@@ -1,25 +1,119 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Welcome to Auto Repair Service</h2>
+<main class="home-page">
 
-    <p>
-        We provide reliable mechanical repairs and
-        maintenance for your vehicle.
-    </p>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Professional Automotive Care</p>
 
-    <h2>Our Services</h2>
+            <h2>Precision. Performance. Reliability.</h2>
 
-    <ul>
-        <li>Oil Changes</li>
-        <li>Brake Repairs</li>
-        <li>Engine Diagnostics</li>
-        <li>Tire Services</li>
-    </ul>
+            <p>
+                Reliable automotive repairs and professional
+                maintenance for your vehicle.
+            </p>
 
-    <p>
-        <a href="/request">Request a Repair</a>
-    </p>
+            <a href="/request" class="primary-button">
+                Request a Repair
+            </a>
+
+            <a href="/services" class="secondary-button">
+                Explore Services
+            </a>
+        </div>
+    </section>
+
+    <section class="home-services">
+
+        <h2>Our Services</h2>
+
+        <p>Quality care for every mile ahead.</p>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <img src="/images/oil-change.jpeg" alt="Oil Change">
+
+                <h3>Oil Changes</h3>
+
+                <p>Keep your engine running smoothly.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="/images/brake-repair.jpeg" alt="Brake Repair">
+
+                <h3>Brake Repairs</h3>
+
+                <p>Drive with confidence and control.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="/images/diagnostics.jpeg" alt="Engine Diagnostics">
+
+                <h3>Engine Diagnostics</h3>
+
+                <p>Identify problems before they get worse.</p>
+            </div>
+
+            <div class="service-card">
+                <img src="/images/tire-service.jpeg" alt="Tire Service">
+
+                <h3>Tire Services</h3>
+
+                <p>Maintain safety and performance.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="home-contact">
+
+    <h2>Location & Directions</h2>
+
+    <p>Find us and plan your next visit.</p>
+
+    <div class="location-container">
+
+        <div class="location-info">
+
+            <h3>Auto Repair Service</h3>
+
+            <p>
+                501 Crescent Street<br>
+                New Haven, CT 06515
+            </p>
+
+            <p>Demonstration location: SCSU</p>
+
+            <a href="https://www.google.com/maps/dir/?api=1&destination=501+Crescent+Street+New+Haven+CT"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="primary-button">
+                Get Directions
+            </a>
+
+            <a href="/contact" class="secondary-button">
+                Contact Us
+            </a>
+
+        </div>
+
+        <div class="location-map">
+
+            <iframe
+                src="https://maps.google.com/maps?q=Southern%20Connecticut%20State%20University&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                title="Location Map"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
 </main>
 
 <%- include("partials/footer") %>
