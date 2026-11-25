@@ -8,25 +8,71 @@
         Send us a message using the form below.
     </p>
 
-    <form action="/contact" method="POST">
+    <% if (typeof error !== "undefined" && error) { %>
+        <p role="alert" class="error">
+            <%= error %>
+        </p>
+    <% } %>
 
+    <% if (typeof success !== "undefined" && success) { %>
+        <p role="status" class="success">
+            <%= success %>
+        </p>
+    <% } %>
+
+    <form id="contactForm" action="/contact" method="POST">
         <label for="name">Full Name:</label>
-        <input type="text" id="name" name="name" required>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            maxlength="100"
+            required
+        >
 
         <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+        >
 
         <label for="message">Message:</label>
-        <textarea id="message" name="message" required></textarea>
+        <textarea
+            id="message"
+            name="message"
+            maxlength="5000"
+            required
+        ></textarea>
 
-        <button type="submit">Send Message</button>
+        <button id="sendButton" type="submit">
+            Send Message
+        </button>
 
+        <p id="sendingStatus" role="status"></p>
     </form>
-
-    <p>
-        <strong>Note:</strong> The contact form is not connected
-        to the backend yet.
-    </p>
 </main>
+
+<script>
+    const contactForm = document.getElementById("contactForm");
+    const sendButton = document.getElementById("sendButton");
+    const sendingStatus = document.getElementById("sendingStatus");
+
+    contactForm.addEventListener("submit", () => {
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending...";
+        sendingStatus.textContent = "Please wait while we send your message.";
+    });
+
+    window.addEventListener("pageshow", () => {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send Message";
+        sendingStatus.textContent = "";
+    });
+</script>
 
 <%- include("partials/footer") %>

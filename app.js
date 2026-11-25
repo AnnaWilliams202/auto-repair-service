@@ -6,6 +6,7 @@ const path = require("path");
 const session = require("express-session");
 const multer = require("multer");
 const { randomUUID } = require("node:crypto");
+const { sendEmail } = require("./utils/emailService");
 
 const app = express();
 const PORT = 3000;
@@ -75,6 +76,80 @@ app.get("/about", (req, res) => {
 
 app.get("/contact", (req, res) => {
     res.render("contact");
+});
+
+// Process the contact form
+app.post("/contact", async (req, res) => {
+    const body = req.body || {};
+
+    const name = typeof body.name === "string"
+        ? body.name.trim() : "";
+
+    const email = typeof body.email === "string"
+        ? body.email.trim() : "";
+
+    const message = typeof body.message === "string"
+        ? body.message.trim() : "";
+
+    if (
+        !name || name.length > 100 ||
+        email.length > 254 ||
+        /[\r\n]/.test(email) ||
+        !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(email) ||
+        !message || message.length > 5000
+    ) {
+        return res.status(400).render("contact", {
+            error: "Enter a valid name, email, and message."
+        });
+    }
+
+    // Send the customer's message to the shop
+    try {
+        await sendEmail({
+            to: process.env.EMAIL_TO,
+            replyTo: email,
+            subject: "New Auto Repair Service Contact Message",
+            text: [
+                `Name: ${name}`,
+                `Email: ${email}`,
+                "",
+                "Message:",
+                message
+            ].join("\n")
+        });
+    } catch (err) {
+        console.error("Contact email failed:", err.message);
+
+        return res.status(502).render("contact", {
+            error: "Unable to send your message. Please try again later."
+        });
+    }
+
+    // Send a confirmation to the customer
+    let confirmationSent = false;
+
+    try {
+        await sendEmail({
+            to: email,
+            subject: "We received your message",
+            text: [
+                `Hello ${name},`,
+                "",
+                "Thank you for contacting Auto Repair Service.",
+                "We received your message and will respond as soon as possible."
+            ].join("\n")
+        });
+
+        confirmationSent = true;
+    } catch (err) {
+        console.error("Confirmation email failed:", err.message);
+    }
+
+    return res.render("contact", {
+        success: confirmationSent
+            ? "Your message was sent! A confirmation email is on its way."
+            : "Your message was sent, but we could not send your confirmation email."
+    });
 });
 
 app.get("/services", (req, res) => {
