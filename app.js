@@ -162,12 +162,13 @@ app.get("/services", (req, res) => {
     res.render("services");
 });
 
-app.get("/request", requireRole("customer"), (req, res) => {
+// Repair form available to guests and customers
+app.get("/request", (req, res) => {
     res.render("request");
 });
 
-// Repair Request Confirmation
-app.get("/confirmation", requireRole("customer"), (req, res) => {
+// Repair submission confirmation
+app.get("/confirmation", (req, res) => {
     res.render("confirmation");
 });
 
@@ -600,7 +601,7 @@ const uploadRepairPhoto = multer({
     }
 }).single("photo");
 
-app.post("/request", requireRole("customer"), (req, res, next) => {
+app.post("/request", (req, res, next) => {
     uploadRepairPhoto(req, res, (err) => {
         if (err?.code === "LIMIT_FILE_SIZE") {
             return res.status(413).send(
@@ -675,7 +676,22 @@ app.post("/request", requireRole("customer"), (req, res, next) => {
         await client.query("BEGIN");
 
         // Connect the vehicle to the logged in customer
-        const customerId = req.session.user.id;
+        let customerId;
+
+if (req.session.user?.role === "customer") {
+    // Customer submissions belong to their signed in account
+    customerId = req.session.user.id;
+} else {
+    // Guest submissions remain separate from registered accounts
+    const guest = await client.query(
+        `INSERT INTO customers (name, email, phone, is_guest)
+         VALUES ($1, $2, $3, TRUE)
+         RETURNING customer_id`,
+        [name, email, phone]
+    );
+
+    customerId = guest.rows[0].customer_id;
+}
 
         const vehicle = await client.query(
             `INSERT INTO vehicles (customer_id, make, model, year)
