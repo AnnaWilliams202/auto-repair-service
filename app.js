@@ -166,6 +166,63 @@ app.get("/request", requireRole("customer"), (req, res) => {
     res.render("request");
 });
 
+function validTicketId(value) {
+    return typeof value === "string" && /^[1-9]\d{0,9}$/.test(value)
+        && Number(value) <= 2147483647;
+}
+
+app.post("/admin/requests/:id/assign", requireRole("admin"), async (req, res) => {
+    const { mechanicId, previousMechanic } = req.body || {};
+    if (!validTicketId(req.params.id) || !validTicketId(mechanicId)
+        || (previousMechanic !== "" && !validTicketId(previousMechanic))) {
+        return res.status(400).send("Choose a mechanic for a valid repair request.");
+    }
+
+    const result = await pool.query(`
+        UPDATE repair_requests SET mechanic_id = $2
+        WHERE request_id = $1 AND status <> 'completed'
+          AND mechanic_id IS NOT DISTINCT FROM $3
+          AND EXISTS (SELECT 1 FROM mechanics WHERE mechanic_id = $2)
+    `, [req.params.id, mechanicId, previousMechanic || null]);
+
+    if (!result.rowCount) {
+        return res.status(409).send("Assignment unavailable. Return to the admin dashboard and refresh.");
+    }
+    res.redirect(303, "/admin");
+});
+
+app.post("/jobs/:id/claim", requireRole("mechanic"), async (req, res) => {
+    if (!validTicketId(req.params.id)) {
+        return res.status(400).send("Invalid repair request.");
+    }
+    const result = await pool.query(`
+        UPDATE repair_requests SET mechanic_id = $2
+        WHERE request_id = $1 AND mechanic_id IS NULL AND status = 'pending'
+    `, [req.params.id, req.session.user.id]);
+
+    if (!result.rowCount) {
+        return res.status(409).send("This repair is no longer available. Return to the jobs dashboard and refresh.");
+    }
+    res.redirect(303, "/jobs");
+});
+
+app.post("/jobs/:id/status", requireRole("mechanic"), async (req, res) => {
+    const status = req.body?.status;
+    if (!validTicketId(req.params.id) || !["in_progress", "completed"].includes(status)) {
+        return res.status(400).send("Invalid repair request or status.");
+    }
+    const previousStatus = status === "in_progress" ? "pending" : "in_progress";
+    const result = await pool.query(`
+        UPDATE repair_requests SET status = $3
+        WHERE request_id = $1 AND mechanic_id = $2 AND status = $4
+    `, [req.params.id, req.session.user.id, status, previousStatus]);
+
+    if (!result.rowCount) {
+        return res.status(409).send("This job cannot be updated. Return to the jobs dashboard and refresh.");
+    }
+    res.redirect(303, "/jobs");
+});
+
 // Mechanic Dashboard
 app.get("/jobs", requireRole("mechanic"), async (req, res) => {
     try {

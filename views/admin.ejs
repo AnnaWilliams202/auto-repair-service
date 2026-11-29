@@ -132,11 +132,12 @@
 
                                 <% if (request.status !== "completed") { %>
 
-                                    <div class="assignment-controls">
+                                    <form class="assignment-controls" method="post" action="/admin/requests/<%= request.request_id %>/assign">
+                                        <input type="hidden" name="previousMechanic" value="<%= request.mechanic_id ?? '' %>">
 
-                                        <select disabled
+                                        <select required name="mechanicId"
                                                 class="dashboard-select"
-                                                aria-label="Select mechanic">
+                                                aria-label="Select mechanic for ticket <%= request.request_id %>">
 
                                             <option value="">
                                                 Select Mechanic
@@ -156,13 +157,11 @@
 
                                         </select>
 
-                                        <button type="button"
-                                                class="dashboard-button"
-                                                disabled>
+                                        <button type="submit" class="dashboard-button"<% if (!mechanics.length) { %> disabled<% } %>>
                                             Assign
                                         </button>
 
-                                    </div>
+                                    </form>
 
                                 <% } else { %>
 

@@ -89,11 +89,9 @@
                             </td>
 
                             <td>
-                                <button type="button"
-                                        class="dashboard-button"
-                                        disabled>
-                                    Claim Job
-                                </button>
+                                <form method="post" action="/jobs/<%= job.request_id %>/claim">
+                                    <button type="submit" class="dashboard-button">Claim Job</button>
+                                </form>
                             </td>
 
                         </tr>
@@ -177,14 +175,15 @@
                             </td>
 
                             <td>
-                                <% if (job.status !== "completed") { %>
-                                    <button type="button"
-                                            class="dashboard-button"
-                                            disabled>
-                                        Update Status
-                                    </button>
+                                <% if (job.status === "pending" || job.status === "in_progress") { %>
+                                    <form method="post" action="/jobs/<%= job.request_id %>/status">
+                                        <button type="submit" name="status" class="dashboard-button"
+                                                value="<%= job.status === 'pending' ? 'in_progress' : 'completed' %>">
+                                            <%= job.status === "pending" ? "Start Repair" : "Mark Completed" %>
+                                        </button>
+                                    </form>
                                 <% } else { %>
-                                    Completed
+                                    <%= job.status === "completed" ? "Completed" : "Unavailable" %>
                                 <% } %>
                             </td>
 
