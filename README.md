@@ -607,6 +607,27 @@ error messages.
 Email configuration is required to test actual
 email delivery.
 
+
+## Guest Repair Requests
+
+Guests can submit repair requests without logging in. 
+Login is still required to view My Requests. 
+Guest submissions are kept separate from registered accounts.
+
+### Required Database Update After Pulling
+
+1. Pull the latest code.
+2. Open pgAdmin and select your project database.
+3. Open the Query Tool and load `db/guest_repair_support.sql`.
+4. Execute the entire script. This preserves existing data.
+5. Restart the server with `npm start`.
+
+Run this update once on each existing local database. 
+Updating code alone does not update the database.
+
+Guest repairs do not automatically appear in an account after registration or login.
+
+
 ## Password Reset
 
 The application supports password reset functionality
