@@ -173,7 +173,13 @@ app.get("/login", (req, res) => {
     res.render("login");
 });
 
-// Process customer login
+const updateLastLogin = {
+    customer: "UPDATE customer_credentials SET last_login = CURRENT_TIMESTAMP WHERE customer_id = $1",
+    mechanic: "UPDATE mechanic_credentials SET last_login = CURRENT_TIMESTAMP WHERE mechanic_id = $1",
+    admin: "UPDATE admin_credentials SET last_login = CURRENT_TIMESTAMP WHERE admin_id = $1"
+};
+
+// Process login for customers, mechanics, and admins.
 app.post("/login", async (req, res) => {
     const body = req.body || {};
 
@@ -185,6 +191,8 @@ app.post("/login", async (req, res) => {
         ? body.password
         : "";
 
+    const role = body.role === undefined ? "" : body.role;
+
     const loginError = (status, message) => {
         return res.status(status).render("login", {
             error: message
@@ -192,6 +200,7 @@ app.post("/login", async (req, res) => {
     };
 
     if (
+        !["", "customer", "mechanic", "admin"].includes(role) ||
         !username ||
         username.length > 100 ||
         !password ||
@@ -201,37 +210,51 @@ app.post("/login", async (req, res) => {
     }
 
     try {
-        const result = await pool.query(
-            `SELECT c.customer_id, c.name,
-                    cc.username, cc.password_hash
-             FROM customers c
-             JOIN customer_credentials cc
-                 ON c.customer_id = cc.customer_id
-             WHERE cc.username = $1 OR c.email = $1`,
-            [username]
+        const { rows } = await pool.query(
+            `SELECT id, name, username, password_hash, role
+             FROM (
+                 SELECT c.customer_id AS id, c.name, cc.username,
+                        cc.password_hash, 'customer' AS role
+                 FROM customers c
+                 JOIN customer_credentials cc USING (customer_id)
+                 WHERE cc.username = $1 OR c.email = $1
+
+                 UNION ALL
+
+                 SELECT m.mechanic_id AS id, m.name, mc.username,
+                        mc.password_hash, 'mechanic' AS role
+                 FROM mechanics m
+                 JOIN mechanic_credentials mc USING (mechanic_id)
+                 WHERE mc.username = $1
+
+                 UNION ALL
+
+                 SELECT ac.admin_id AS id, ac.username AS name, ac.username,
+                        ac.password_hash, 'admin' AS role
+                 FROM admin_credentials ac
+                 WHERE ac.username = $1
+             ) AS accounts
+             WHERE $2 = '' OR accounts.role = $2`,
+            [username, role]
         );
 
-        const customer = result.rows[0];
+        const matchingAccounts = [];
+        for (const account of rows) {
+            if (await bcrypt.compare(password, account.password_hash)) {
+                matchingAccounts.push(account);
+            }
+        }
 
-        if (!customer) {
+        if (matchingAccounts.length === 0) {
             return loginError(401, "Invalid username or password.");
         }
 
-        const passwordMatches = await bcrypt.compare(
-            password,
-            customer.password_hash
-        );
-
-        if (!passwordMatches) {
-            return loginError(401, "Invalid username or password.");
+        if (matchingAccounts.length > 1) {
+            return loginError(409, "More than one account matches. Specify an account role.");
         }
 
-        await pool.query(
-            `UPDATE customer_credentials
-             SET last_login = CURRENT_TIMESTAMP
-             WHERE customer_id = $1`,
-            [customer.customer_id]
-        );
+        const account = matchingAccounts[0];
+        await pool.query(updateLastLogin[account.role], [account.id]);
 
         // Replace any previous session after successful login
         req.session.regenerate((err) => {
@@ -241,10 +264,10 @@ app.post("/login", async (req, res) => {
             }
 
             req.session.user = {
-                id: customer.customer_id,
-                name: customer.name,
-                username: customer.username,
-                role: "customer"
+                id: account.id,
+                name: account.name,
+                username: account.username,
+                role: account.role
             };
 
             req.session.save((err) => {
@@ -563,6 +586,35 @@ app.post("/logout", (req, res) => {
     });
 });
 
+app.get("/my-requests", requireRole("customer"), async (req, res) => {
+    try {
+        const { rows } = await pool.query(
+            `SELECT
+                r.request_id,
+                r.issue,
+                r.description,
+                r.status,
+                r.urgent,
+                TO_CHAR(r.dropoff_time, 'Mon DD, YYYY at HH12:MI AM') AS dropoff,
+                v.year,
+                v.make,
+                v.model
+             FROM repair_requests AS r
+             JOIN vehicles AS v ON v.vehicle_id = r.vehicle_id
+             WHERE v.customer_id = $1
+             ORDER BY r.request_id ASC`,
+            [req.session.user.id]
+        );
+
+        return res.render("my-requests", { requests: rows });
+    } catch (err) {
+        console.error("Could not load repair requests:", err.message);
+        return res.status(500).send("Unable to load your repair requests.");
+    }
+});
+
+require("./utils/passwordReset")(app, pool);
+
 app.use((req, res) => {
     res.status(404).render("404");
 });
@@ -571,3 +623,4 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
+

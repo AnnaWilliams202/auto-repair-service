@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<main>
+    <h2>My Repair Requests</h2>
+
+    <% if (requests.length === 0) { %>
+        <p>You haven’t submitted any repair requests yet.</p>
+        <a href="/request">Request a Repair</a>
+    <% } else { %>
+        <% for (const [index, request] of requests.entries()) { %>
+            <article>
+                <h3>Request #<%= index + 1 %> · <%= request.issue %></h3>
+
+                <dl>
+                    <dt>Vehicle</dt>
+                    <dd><%= [request.year, request.make, request.model].filter(Boolean).join(" ") %></dd>
+
+                    <dt>Problem description</dt>
+                    <dd><%= request.description || "No description provided" %></dd>
+
+                    <dt>Status</dt>
+                    <dd><%= request.status.replace(/_/g, " ") %></dd>
+
+                    <dt>Preferred drop-off</dt>
+                    <dd><%= request.dropoff || "Not specified" %></dd>
+
+                    <dt>Urgent repair</dt>
+                    <dd><%= request.urgent ? "Yes" : "No" %></dd>
+                </dl>
+            </article>
+        <% } %>
+    <% } %>
+</main>
+
+<%- include("partials/footer") %>

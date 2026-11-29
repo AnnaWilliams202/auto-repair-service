@@ -66,6 +66,7 @@ INSERT INTO repair_requests (
     vehicle_id,
     mechanic_id,
     issue,
+    description,
     dropoff_time,
     photo_path,
     status,
@@ -73,6 +74,7 @@ INSERT INTO repair_requests (
 )
 VALUES
 (1, 1, 1,
+ 'Engine Diagnostics',
  'Engine makes a rattling noise during acceleration.',
  '2026-11-02 08:30:00',
  '/uploads/repairs/engine_noise.jpg',
@@ -80,6 +82,7 @@ VALUES
  True),
 
 (2, 2, 2,
+ 'Brake Repair',
  'Brake pads need replacement. Squeaking when stopping.',
  '2026-11-03 09:00:00',
  '/uploads/repairs/brakes.jpg',
@@ -87,6 +90,7 @@ VALUES
  True),
 
 (3, 3, 3,
+ 'Engine Diagnostics',
  'Check engine light is on and vehicle idles roughly.',
  '2026-11-05 10:15:00',
  '/uploads/repairs/check_engine.jpg',
@@ -94,6 +98,7 @@ VALUES
  False),
 
 (4, 4, 1,
+ 'Other',
  'Air conditioning is blowing warm air.',
  '2026-11-06 08:45:00',
  NULL,
@@ -101,6 +106,7 @@ VALUES
  True),
 
 (5, 5, NULL,
+ 'Other',
  'Transmission is slipping between gears.',
  '2026-11-10 11:00:00',
  '/uploads/repairs/transmission.jpg',
@@ -108,6 +114,7 @@ VALUES
  False),
 
 (6, 6, 2,
+ 'Other',
  'Battery keeps dying overnight.',
  '2026-11-09 09:30:00',
  NULL,
@@ -115,6 +122,7 @@ VALUES
  False),
 
 (7, 7, NULL,
+ 'Oil Change',
  'Oil change and tire rotation requested.',
  '2026-11-12 08:00:00',
  NULL,
@@ -122,6 +130,7 @@ VALUES
  True),
 
 (8, 1, 3,
+ 'Tire Service',
  'Steering wheel vibrates at highway speeds.',
  '2026-11-11 13:00:00',
  '/uploads/repairs/steering.jpg',
@@ -195,4 +204,5 @@ SELECT setval(pg_get_serial_sequence('vehicles', 'vehicle_id'), (SELECT MAX(vehi
 SELECT setval(pg_get_serial_sequence('repair_requests', 'request_id'), (SELECT MAX(request_id) FROM repair_requests));
 
 COMMIT;
+
 

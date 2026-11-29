@@ -177,6 +177,7 @@ Testing performed on Windows on November 25, 2026.
 - bcrypt - Password hashing
 - express-session - User session management
 - multer - File upload handling
+- nodemailer
 
 The built-in Node.js crypto module is also used to generate
 session secrets and unique identifiers.
@@ -234,9 +235,19 @@ Add the following variables:
     DB_PASSWORD=your_postgresql_password
     DB_NAME=shop_db
     SESSION_SECRET=your_generated_session_secret
+    PASSWORD_RESET_BASE_URL=http://localhost:3000
+    EMAIL_HOST=smtp.gmail.com
+    EMAIL_PORT=587
+    EMAIL_USER=youraddress@gmail.com
+    EMAIL_PASS=your_google_app_password
+    EMAIL_FROM=youraddress@gmail.com
+    EMAIL_TO=youraddress@gmail.com
+
 
 Each team member must generate their own session secret
 using the instructions provided below.
+
+For PASSWORD_RESET_BASE_URL the user has to either point to the computer that's hosting the nodejs app or if the link is being reset on your own machine, you point to localhost
 
 The `.env` file must not be committed to GitHub.
 
