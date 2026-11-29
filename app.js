@@ -1,7 +1,7 @@
-// modules 
+// Modules
 const bcrypt = require("bcrypt");
 const express = require("express");
-const pool = require('./public/js/db');
+const pool = require("./public/js/db");
 const path = require("path");
 const session = require("express-session");
 const multer = require("multer");
@@ -40,7 +40,6 @@ app.use(session({
     }
 }));
 
-
 // Make the current user available to EJS pages
 app.use((req, res, next) => {
     res.locals.currentUser = req.session.user || null;
@@ -64,9 +63,16 @@ function requireRole(...allowedRoles) {
     };
 }
 
-
 // Homepage
 app.get("/", (req, res) => {
+    if (req.session.user?.role === "admin") {
+        return res.redirect("/admin");
+    }
+
+    if (req.session.user?.role === "mechanic") {
+        return res.redirect("/jobs");
+    }
+
     res.render("index");
 });
 
@@ -160,14 +166,72 @@ app.get("/request", requireRole("customer"), (req, res) => {
     res.render("request");
 });
 
-app.get("/jobs", requireRole("mechanic", "admin"), (req, res) => {
-    res.render("jobs");
+// Mechanic Dashboard
+app.get("/jobs", requireRole("mechanic"), async (req, res) => {
+    try {
+        const availableJobs = await pool.query(`
+            SELECT r.*, v.year, v.make, v.model
+            FROM repair_requests r
+            JOIN vehicles v ON r.vehicle_id = v.vehicle_id
+            WHERE r.mechanic_id IS NULL
+            AND r.status = 'pending'
+            ORDER BY r.urgent DESC NULLS LAST, r.request_id
+        `);
+
+        const assignedJobs = await pool.query(`
+            SELECT r.*, v.year, v.make, v.model
+            FROM repair_requests r
+            JOIN vehicles v ON r.vehicle_id = v.vehicle_id
+            WHERE r.mechanic_id = $1
+            ORDER BY r.request_id
+        `, [req.session.user.id]);
+
+        res.render("jobs", {
+            availableJobs: availableJobs.rows,
+            assignedJobs: assignedJobs.rows
+        });
+
+    } catch (err) {
+        console.error("Mechanic dashboard error:", err.message);
+        res.status(500).send("Unable to load repair jobs.");
+    }
 });
 
-app.get("/confirmation", (req, res) => {
-    res.render("confirmation");
-});
+// Administrator Dashboard
+app.get("/admin", requireRole("admin"), async (req, res) => {
+    try {
+        const requests = await pool.query(`
+            SELECT r.*, v.year, v.make, v.model,
+                   c.name AS customer_name,
+                   m.name AS mechanic_name
+            FROM repair_requests r
+            JOIN vehicles v ON r.vehicle_id = v.vehicle_id
+            JOIN customers c ON v.customer_id = c.customer_id
+            LEFT JOIN mechanics m ON r.mechanic_id = m.mechanic_id
+            ORDER BY r.request_id
+        `);
 
+        const mechanics = await pool.query(`
+            SELECT m.mechanic_id, m.name, m.email, m.phone,
+                   COUNT(r.request_id) AS assigned_jobs
+            FROM mechanics m
+            LEFT JOIN repair_requests r
+                ON m.mechanic_id = r.mechanic_id
+                AND r.status <> 'completed'
+            GROUP BY m.mechanic_id, m.name, m.email, m.phone
+            ORDER BY m.mechanic_id
+        `);
+
+        res.render("admin", {
+            requests: requests.rows,
+            mechanics: mechanics.rows
+        });
+
+    } catch (err) {
+        console.error("Admin dashboard error:", err.message);
+        res.status(500).send("Unable to load administrator dashboard.");
+    }
+});
 // Login page
 app.get("/login", (req, res) => {
     res.render("login");
@@ -179,7 +243,7 @@ const updateLastLogin = {
     admin: "UPDATE admin_credentials SET last_login = CURRENT_TIMESTAMP WHERE admin_id = $1"
 };
 
-// Process login for customers, mechanics, and admins.
+// Process login for customers, mechanics, and admins
 app.post("/login", async (req, res) => {
     const body = req.body || {};
 
@@ -239,6 +303,7 @@ app.post("/login", async (req, res) => {
         );
 
         const matchingAccounts = [];
+
         for (const account of rows) {
             if (await bcrypt.compare(password, account.password_hash)) {
                 matchingAccounts.push(account);
@@ -250,10 +315,14 @@ app.post("/login", async (req, res) => {
         }
 
         if (matchingAccounts.length > 1) {
-            return loginError(409, "More than one account matches. Specify an account role.");
+            return loginError(
+                409,
+                "More than one account matches. Specify an account role."
+            );
         }
 
         const account = matchingAccounts[0];
+
         await pool.query(updateLastLogin[account.role], [account.id]);
 
         // Replace any previous session after successful login
@@ -274,12 +343,26 @@ app.post("/login", async (req, res) => {
                 if (err) {
                     console.error("Session save failed:", err.message);
                     req.session.destroy(() => {});
-                    return loginError(500, "Unable to log in. Please try again.");
+
+                    return loginError(
+                        500,
+                        "Unable to log in. Please try again."
+                    );
+                }
+
+                // Redirect users according to their account role
+                if (account.role === "admin") {
+                    return res.redirect("/admin");
+                }
+
+                if (account.role === "mechanic") {
+                    return res.redirect("/jobs");
                 }
 
                 return res.redirect("/");
             });
         });
+
     } catch (err) {
         console.error("Login failed:", err.message);
         return loginError(500, "Unable to log in. Please try again.");
@@ -312,9 +395,9 @@ app.post("/register", async (req, res) => {
     console.log("Registration POST received");
 
     res.on("finish", () => {
-    console.log("Registration response:", res.statusCode);
-    console.log("Redirect:", res.getHeader("location") || "none");
-});
+        console.log("Registration response:", res.statusCode);
+        console.log("Redirect:", res.getHeader("location") || "none");
+    });
 
     const body = req.body || {};
 
@@ -346,19 +429,25 @@ app.post("/register", async (req, res) => {
         return showError(400, "Enter a name of up to 100 characters.");
     }
 
-if (
-    email.length > 255 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-) {
-    return showError(400, "Enter a valid email address.");
-}
+    if (
+        email.length > 255 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+        return showError(400, "Enter a valid email address.");
+    }
 
     if (phone.length > 20) {
-        return showError(400, "Phone numbers can contain up to 20 characters.");
+        return showError(
+            400,
+            "Phone numbers can contain up to 20 characters."
+        );
     }
 
     if (!username || username.length > 100) {
-        return showError(400, "Enter a username of up to 100 characters.");
+        return showError(
+            400,
+            "Enter a username of up to 100 characters."
+        );
     }
 
     if (
@@ -402,6 +491,7 @@ if (
         await client.query("COMMIT");
 
         return res.redirect("/login?registered=1");
+
     } catch (err) {
         if (client) {
             await client.query("ROLLBACK").catch(() => {});
@@ -420,6 +510,7 @@ if (
             500,
             "Unable to create your account. Please try again."
         );
+
     } finally {
         if (client) {
             client.release();
@@ -441,17 +532,23 @@ const uploadRepairPhoto = multer({
 app.post("/request", requireRole("customer"), (req, res, next) => {
     uploadRepairPhoto(req, res, (err) => {
         if (err?.code === "LIMIT_FILE_SIZE") {
-            return res.status(413).send("Choose a photo that is 5 MB or smaller.");
+            return res.status(413).send(
+                "Choose a photo that is 5 MB or smaller."
+            );
         }
 
         if (err) {
-            return res.status(400).send("Unable to read the repair form.");
+            return res.status(400).send(
+                "Unable to read the repair form."
+            );
         }
 
         return next();
     });
+
 }, async (req, res) => {
     const body = req.body || {};
+
     const field = (name) =>
         typeof body[name] === "string" ? body[name].trim() : "";
 
@@ -476,21 +573,27 @@ app.post("/request", requireRole("customer"), (req, res, next) => {
 
     if (
         !name || name.length > 100 ||
-        email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        email.length > 255 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         !phone || phone.length > 20
     ) {
-        return res.status(400).send("Enter a valid name, email, and phone number.");
+        return res.status(400).send(
+            "Enter a valid name, email, and phone number."
+        );
     }
 
     if (
         !make || make.length > 50 ||
         !model || model.length > 50 ||
-        !Number.isInteger(year) || year < 1886 || year > 9999 ||
+        !Number.isInteger(year) ||
+        year < 1886 || year > 9999 ||
         !services.includes(issue) ||
         !description ||
         !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dropoff)
     ) {
-        return res.status(400).send("Enter valid vehicle and repair details.");
+        return res.status(400).send(
+            "Enter valid vehicle and repair details."
+        );
     }
 
     const photoPath = req.file ? `/test-uploads/${randomUUID()}` : null;
@@ -500,69 +603,94 @@ app.post("/request", requireRole("customer"), (req, res, next) => {
         client = await pool.connect();
         await client.query("BEGIN");
 
-// Connect the vehicle to the logged in customer
-const customerId = req.session.user.id;
+        // Connect the vehicle to the logged in customer
+        const customerId = req.session.user.id;
 
-const vehicle = await client.query(
-    `INSERT INTO vehicles (customer_id, make, model, year)
-     VALUES ($1, $2, $3, $4)
-     RETURNING vehicle_id`,
-    [customerId, make, model, year]
-);
+        const vehicle = await client.query(
+            `INSERT INTO vehicles (customer_id, make, model, year)
+             VALUES ($1, $2, $3, $4)
+             RETURNING vehicle_id`,
+            [customerId, make, model, year]
+        );
 
         await client.query(
             `INSERT INTO repair_requests
                 (vehicle_id, issue, description, dropoff_time, status, urgent, photo_path)
              VALUES ($1, $2, $3, $4::timestamp, 'pending', $5, $6)`,
-            [vehicle.rows[0].vehicle_id, issue, description, dropoff, urgent, photoPath]
+            [
+                vehicle.rows[0].vehicle_id,
+                issue,
+                description,
+                dropoff,
+                urgent,
+                photoPath
+            ]
         );
 
         await client.query("COMMIT");
+
         return res.redirect(303, "/confirmation");
+
     } catch (err) {
         if (client) {
             await client.query("ROLLBACK").catch(() => {});
         }
 
         if (err.code === "22007" || err.code === "22008") {
-            return res.status(400).send("Enter a valid drop-off date and time.");
+            return res.status(400).send(
+                "Enter a valid drop-off date and time."
+            );
         }
 
         console.error("Repair request failed:", err.message);
-        return res.status(500).send("Unable to save the repair request. Please try again.");
+
+        return res.status(500).send(
+            "Unable to save the repair request. Please try again."
+        );
+
     } finally {
         client?.release();
     }
 });
 
 // Simply renders our vehicles table
-app.get("/db/db_test", (req, res) => { 
-    res.render("db_test"); 
+app.get("/db/db_test", (req, res) => {
+    res.render("db_test");
 });
 
-// Our actual api endpoint that makes the SQL query
+// Our actual API endpoint that makes the SQL query
 app.get("/api/db_test", async (req, res) => {
-  try {
-    const result = await pool.query(` 
-      SELECT * FROM vehicles`);
-    res.json(result.rows);
-  } catch (err) {
-    console.log(err);
-  }
+    try {
+        const result = await pool.query(`
+            SELECT * FROM vehicles
+        `);
+
+        res.json(result.rows);
+
+    } catch (err) {
+        console.log(err);
+    }
 });
 
-// Checks database connection 
+// Checks database connection
 app.get("/db/health", async (req, res) => {
-  try {
-    const result = await pool.query('SELECT 1 AS ok');
-    res.json({ status: 'ok', database: result.rows[0].ok === 1 });
-  } catch (err) {
-    console.error('Health check failed:', err.message);
-    res.status(500).json({ status: 'error', message: err.message });
-  }
+    try {
+        const result = await pool.query("SELECT 1 AS ok");
+
+        res.json({
+            status: "ok",
+            database: result.rows[0].ok === 1
+        });
+
+    } catch (err) {
+        console.error("Health check failed:", err.message);
+
+        res.status(500).json({
+            status: "error",
+            message: err.message
+        });
+    }
 });
-
-
 
 // End the login session
 app.post("/logout", (req, res) => {
@@ -586,6 +714,7 @@ app.post("/logout", (req, res) => {
     });
 });
 
+// Customer repair requests
 app.get("/my-requests", requireRole("customer"), async (req, res) => {
     try {
         const { rows } = await pool.query(
@@ -607,14 +736,20 @@ app.get("/my-requests", requireRole("customer"), async (req, res) => {
         );
 
         return res.render("my-requests", { requests: rows });
+
     } catch (err) {
         console.error("Could not load repair requests:", err.message);
-        return res.status(500).send("Unable to load your repair requests.");
+
+        return res.status(500).send(
+            "Unable to load your repair requests."
+        );
     }
 });
 
+// Password reset functionality
 require("./utils/passwordReset")(app, pool);
 
+// Page not found
 app.use((req, res) => {
     res.status(404).render("404");
 });
@@ -623,4 +758,3 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
-

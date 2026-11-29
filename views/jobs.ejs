@@ -1,50 +1,205 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Mechanic Dashboard</h2>
+<main class="dashboard">
 
-    <p>View your assigned repair jobs below.</p>
+    <section class="dashboard-heading">
+        <span class="section-label">Service Management</span>
+        <h2>Mechanic Dashboard</h2>
+        <p>View available repair requests and manage your assigned jobs.</p>
+    </section>
 
-    <h3>Assigned Jobs</h3>
+    <section class="dashboard-summary">
 
-    <table border="1">
-        <tr>
-            <th>Job ID</th>
-            <th>Vehicle</th>
-            <th>Service</th>
-            <th>Drop-off Time</th>
-            <th>Status</th>
-        </tr>
+        <div class="dashboard-stat">
+            <h3>Available Jobs</h3>
+            <p><%= availableJobs.length %></p>
+        </div>
 
-        <tr>
-            <td>101</td>
-            <td>2020 Toyota Camry</td>
-            <td>Oil Change</td>
-            <td>Nov 12, 9:00 AM</td>
-            <td>Pending</td>
-        </tr>
+        <div class="dashboard-stat">
+            <h3>My Assigned Jobs</h3>
+            <p><%= assignedJobs.length %></p>
+        </div>
 
-        <tr>
-            <td>102</td>
-            <td>2018 Honda Civic</td>
-            <td>Brake Repair</td>
-            <td>Nov 13, 10:30 AM</td>
-            <td>In Progress</td>
-        </tr>
+    </section>
 
-        <tr>
-            <td>103</td>
-            <td>2022 Ford Escape</td>
-            <td>Engine Diagnostics</td>
-            <td>Nov 14, 1:00 PM</td>
-            <td>Completed</td>
-        </tr>
-    </table>
+    <section class="dashboard-panel">
 
-    <p>
-        <strong>Note:</strong> These are sample jobs for the website layout.
-        Actual job information will come from the database.
-    </p>
+        <h3>Available Repair Requests</h3>
+        <p>Review available repair requests and select a job.</p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Vehicle</th>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Drop-off</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (availableJobs.length === 0) { %>
+
+                        <tr>
+                            <td colspan="7" class="dashboard-empty">
+                                No repair requests are currently available.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                    <% availableJobs.forEach(function(job) { %>
+
+                        <tr>
+                            <td>#<%= job.request_id %></td>
+
+                            <td>
+                                <%= job.year %>
+                                <%= job.make %>
+                                <%= job.model %>
+                            </td>
+
+                            <td><%= job.issue %></td>
+
+                            <td><%= job.description %></td>
+
+                            <td>
+                                <%= job.dropoff_time
+                                    ? new Date(job.dropoff_time).toLocaleString()
+                                    : "Not scheduled" %>
+                            </td>
+
+                            <td>
+                                <% if (job.urgent) { %>
+                                    <span class="priority-urgent">
+                                        Urgent
+                                    </span>
+                                <% } else { %>
+                                    <span class="priority-normal">
+                                        Standard
+                                    </span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <button type="button"
+                                        class="dashboard-button"
+                                        disabled>
+                                    Claim Job
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    <% }); %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <h3>My Assigned Jobs</h3>
+        <p>Review your assigned repairs and manage their progress.</p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Vehicle</th>
+                        <th>Service</th>
+                        <th>Drop-off</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (assignedJobs.length === 0) { %>
+
+                        <tr>
+                            <td colspan="6" class="dashboard-empty">
+                                You currently have no assigned repair jobs.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                    <% assignedJobs.forEach(function(job) { %>
+
+                        <tr>
+
+                            <td>#<%= job.request_id %></td>
+
+                            <td>
+                                <%= job.year %>
+                                <%= job.make %>
+                                <%= job.model %>
+                            </td>
+
+                            <td><%= job.issue %></td>
+
+                            <td>
+                                <%= job.dropoff_time
+                                    ? new Date(job.dropoff_time).toLocaleString()
+                                    : "Not scheduled" %>
+                            </td>
+
+                            <td>
+                                <span class="job-status <%= job.status %>">
+
+                                    <% if (job.status === "pending") { %>
+                                        Pending
+                                    <% } else if (job.status === "in_progress") { %>
+                                        In Progress
+                                    <% } else if (job.status === "completed") { %>
+                                        Completed
+                                    <% } else { %>
+                                        <%= job.status %>
+                                    <% } %>
+
+                                </span>
+                            </td>
+
+                            <td>
+                                <% if (job.status !== "completed") { %>
+                                    <button type="button"
+                                            class="dashboard-button"
+                                            disabled>
+                                        Update Status
+                                    </button>
+                                <% } else { %>
+                                    Completed
+                                <% } %>
+                            </td>
+
+                        </tr>
+
+                    <% }); %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
 </main>
 
 <%- include("partials/footer") %>

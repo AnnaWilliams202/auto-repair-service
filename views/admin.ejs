@@ -1,0 +1,240 @@
+<%- include("partials/header") %>
+
+<main class="dashboard">
+
+    <section class="dashboard-heading">
+        <span class="section-label">Shop Management</span>
+        <h2>Administrator Dashboard</h2>
+        <p>Manage repair requests, mechanic assignments, and service progress.</p>
+    </section>
+
+    <section class="dashboard-summary admin-summary">
+
+        <div class="dashboard-stat">
+            <h3>Total Repair Requests</h3>
+            <p><%= requests.length %></p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h3>Pending Requests</h3>
+            <p><%= requests.filter(r => r.status === "pending").length %></p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h3>Active Assigned Jobs</h3>
+            <p><%= requests.filter(r => r.mechanic_id !== null && r.status !== "completed").length %></p>
+        </div>
+
+        <div class="dashboard-stat">
+            <h3>Completed Repairs</h3>
+            <p><%= requests.filter(r => r.status === "completed").length %></p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <h3>Manage Repair Requests</h3>
+        <p>Review customer requests and manage mechanic assignments.</p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Drop-off</th>
+                        <th>Priority</th>
+                        <th>Mechanic</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (requests.length === 0) { %>
+                        <tr>
+                            <td colspan="10" class="dashboard-empty">
+                                No repair requests found.
+                            </td>
+                        </tr>
+                    <% } %>
+
+                    <% requests.forEach(function(request) { %>
+
+                        <tr>
+
+                            <td>#<%= request.request_id %></td>
+
+                            <td><%= request.customer_name %></td>
+
+                            <td>
+                                <%= request.year %>
+                                <%= request.make %>
+                                <%= request.model %>
+                            </td>
+
+                            <td><%= request.issue %></td>
+
+                            <td>
+                                <%= request.description || "—" %>
+                            </td>
+
+                            <td>
+                                <%= request.dropoff_time
+                                    ? new Date(request.dropoff_time).toLocaleString()
+                                    : "Not scheduled" %>
+                            </td>
+
+                            <td>
+                                <% if (request.urgent === true) { %>
+                                    <span class="priority-urgent">
+                                        Urgent
+                                    </span>
+                                <% } else if (request.urgent === false) { %>
+                                    <span class="priority-normal">
+                                        Standard
+                                    </span>
+                                <% } else { %>
+                                    Not specified
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <%= request.mechanic_name || "Unassigned" %>
+                            </td>
+
+                            <td>
+
+                                <span class="job-status <%= request.status %>">
+
+                                    <% if (request.status === "pending") { %>
+                                        Pending
+                                    <% } else if (request.status === "in_progress") { %>
+                                        In Progress
+                                    <% } else if (request.status === "completed") { %>
+                                        Completed
+                                    <% } else { %>
+                                        <%= request.status %>
+                                    <% } %>
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <% if (request.status !== "completed") { %>
+
+                                    <div class="assignment-controls">
+
+                                        <select disabled
+                                                class="dashboard-select"
+                                                aria-label="Select mechanic">
+
+                                            <option value="">
+                                                Select Mechanic
+                                            </option>
+
+                                            <% mechanics.forEach(function(mechanic) { %>
+
+                                                <option
+                                                    value="<%= mechanic.mechanic_id %>"
+                                                    <%= request.mechanic_id === mechanic.mechanic_id ? "selected" : "" %>>
+
+                                                    <%= mechanic.name %>
+
+                                                </option>
+
+                                            <% }); %>
+
+                                        </select>
+
+                                        <button type="button"
+                                                class="dashboard-button"
+                                                disabled>
+                                            Assign
+                                        </button>
+
+                                    </div>
+
+                                <% } else { %>
+
+                                    Completed
+
+                                <% } %>
+
+                            </td>
+
+                        </tr>
+
+                    <% }); %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+
+        <h3>Mechanic Management</h3>
+        <p>View mechanics and their current job assignments.</p>
+
+        <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Mechanic ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Active Assigned Jobs</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (mechanics.length === 0) { %>
+
+                        <tr>
+                            <td colspan="5" class="dashboard-empty">
+                                No mechanics found.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                    <% mechanics.forEach(function(mechanic) { %>
+
+                        <tr>
+                            <td>#<%= mechanic.mechanic_id %></td>
+                            <td><%= mechanic.name %></td>
+                            <td><%= mechanic.email %></td>
+                            <td><%= mechanic.phone || "—" %></td>
+                            <td><%= mechanic.assigned_jobs %></td>
+                        </tr>
+
+                    <% }); %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>
