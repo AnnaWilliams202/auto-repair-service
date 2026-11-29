@@ -1,6 +1,7 @@
 # Auto Repair Service Website
 
 CSC 330 - Software Design & Development
+Southern Connecticut State University
 
 Last updated: November 29, 2026
 
@@ -13,6 +14,10 @@ The application allows customers to explore automotive services,
 create accounts, submit repair requests, and track the progress
 of their vehicle repairs.
 
+Guests can submit repair requests without creating an account
+or logging in. Registered customers can access My Requests
+to track repairs associated with their accounts.
+
 Administrators can view repair requests, manage job assignments,
 and monitor mechanic workloads. Mechanics can view assigned
 repairs, claim available jobs, and update repair statuses.
@@ -20,8 +25,16 @@ repairs, claim available jobs, and update repair statuses.
 The application connects the customer, administrator, and
 mechanic interfaces to a shared PostgreSQL database.
 
-The core application is implemented and has successfully
-passed integration testing across all three user roles.
+The core application has been implemented and successfully
+tested across all three user roles.
+
+## Development Team
+
+- Anna Williams - Frontend development, user interface,
+  application testing, and documentation
+- Miguel Guzman-Melendez - Backend development, authentication,
+  application logic, and email functionality
+- Esteban Reyes - Database design and PostgreSQL integration
 
 ## Technologies
 
@@ -45,448 +58,295 @@ passed integration testing across all three user roles.
 
 - PostgreSQL
 - pg
-- SQL
 
-### Development Tools
+### Testing and Development Tools
 
+- Jest
+- Supertest
+- Google Chrome Developer Tools
+- pgAdmin
 - Visual Studio Code
 - Git
 - GitHub
 
-The frontend uses custom CSS and JavaScript without Bootstrap
-or additional frontend frameworks.
+## User Roles
 
-## Team Responsibilities
+### Guest
 
-### Anna Williams - Frontend Development
+Guests can:
 
-- Website design and layout
-- EJS templates and reusable page components
-- Custom CSS and client-side JavaScript
-- Automotive images and consistent visual theme
-- Customer-facing pages and forms
-- Authentication page interfaces
-- Customer repair tracking dashboard
-- Administrator and mechanic dashboard interfaces
-- Role-based navigation
-- Frontend and backend integration
-- Repair confirmation route fix
-- Interface and integration testing
-- Project documentation
-
-### Esteban Reyes - Database Development
-
-- PostgreSQL database design
-- Database tables and relationships
-- Database connection
-- Database queries and sample test data
-- Database schema updates
-- Customer repair request history
-- Password reset functionality and token storage
-- Database integration and testing
-- Database setup documentation
-
-### Miguel Guzman-Melendez - Backend Development
-
-- Node.js and Express server
-- Application routes and API endpoints
-- Form submission and server-side validation
-- Customer registration and authentication
-- Administrator and mechanic authentication
-- Session management and route protection
-- Repair request processing
-- Administrator repair assignments
-- Mechanic job claiming
-- Repair status updates
-- Contact form email functionality
-- Backend integration and testing
-
-## Application Features
-
-### Public Website
-
-- Homepage with automotive service information
-- About page with company information
-- Services page with repair service descriptions
-- Contact page with an email submission form
-- Customer registration and login pages
-- Embedded Google Maps section
-- Get Directions and Contact Us buttons
-- Consistent black, charcoal, white, and red visual theme
-- Responsive page layouts
-
-The Google Maps section uses Southern Connecticut State
-University as a demonstration location.
-
-### Customer Account
-
-Customers can:
-
-- Create an account
-- Log in using a username or email address
-- Log out securely
-- Request a password reset
-- Submit vehicle repair requests
-- Provide vehicle information
-- Select a repair service
-- Describe vehicle problems
+- Browse automotive services
+- View information about the repair shop
+- Access the Contact page
+- Submit vehicle repair requests without logging in
+- Provide contact and vehicle information
+- Select requested repair services
 - Select a preferred drop-off date and time
-- Mark a repair request as urgent
-- Select an optional repair photo
-- View a repair request confirmation page
-- View their submitted repair requests
-- Track repair status through the My Requests dashboard
 
-The customer dashboard displays:
+Guest repair submissions are stored separately from
+registered customer accounts.
 
-- Total repair requests
-- Pending requests
-- Repairs in progress
-- Completed repairs
-- Vehicle information
-- Preferred drop-off dates
-- Problem descriptions
-- Urgent repair indicators
-- Color-coded repair statuses
+Guest repairs do not automatically appear in a registered
+account after registration or login.
 
-### Administrator Dashboard
+### Customer
+
+Registered customers can:
+
+- Browse automotive services
+- Create a customer account
+- Log in to an existing account
+- Submit vehicle repair requests
+- Provide contact and vehicle information
+- Select requested repair services
+- Select a preferred drop-off date and time
+- Indicate whether a repair request is urgent
+- Attach a vehicle photo
+- View submitted repair requests
+- Track repair status through My Requests
+- Request a password reset
+- Log out of their account
+
+### Administrator
 
 Administrators can:
 
-- Log in using administrator credentials
-- View all customer repair requests
-- View customer and vehicle information
-- Review repair descriptions
-- Identify urgent repair requests
+- Log in to the administrator interface
+- View submitted repair requests
 - View available mechanics
-- Monitor mechanic workloads
-- Assign repair requests to mechanics
-- Reassign eligible repair requests
-- Monitor repair statuses
+- Assign repair jobs to mechanics
+- Monitor repair progress
+- View mechanic workloads
 
-The administrator dashboard displays actual records
-retrieved from PostgreSQL.
-
-### Mechanic Dashboard
+### Mechanic
 
 Mechanics can:
 
-- Log in using mechanic credentials
-- View available repair requests
-- View assigned repair requests
-- Claim available repair jobs
-- Review vehicle and repair information
-- Identify urgent repair requests
-- Mark assigned repairs as in progress
+- Log in to the mechanic interface
+- View available repair jobs
+- Claim available jobs
+- View assigned repair jobs
+- Update repair statuses
 - Mark repairs as completed
 
-The mechanic dashboard displays actual database records
-and updates when repairs are assigned, claimed, or completed.
+## Application Pages
 
-### Authentication and Navigation
+- Home
+- About
+- Services
+- Contact
+- Request Repair
+- Repair Confirmation
+- Customer Registration
+- Login
+- Forgot Password
+- Reset Password
+- My Requests
+- Mechanic Dashboard
+- Administrator Dashboard
+- 404 Error Page
 
-The application supports three account roles:
+## Frontend Implementation
 
-- Customer
-- Administrator
-- Mechanic
+The frontend uses EJS templates, CSS, and JavaScript.
 
-Authentication uses bcrypt password hashing and
-Express-session for session management.
+The website was redesigned using a consistent black, red,
+and charcoal color scheme appropriate for an automotive
+repair business.
 
-Users are redirected to the appropriate interface
-after successful authentication.
+Frontend improvements include:
 
-- Customers are redirected to the homepage.
-- Administrators are redirected to the administrator dashboard.
-- Mechanics are redirected to the mechanic dashboard.
+- Redesigned homepage and navigation
+- Automotive service images
+- Service cards
+- Consistent page styling
+- Improved repair request form
+- Improved login and registration forms
+- Redesigned repair confirmation page
+- Improved contact page
+- Improved date and time selection
+- Customer repair status interface
+- Mechanic dashboard interface
+- Administrator dashboard interface
+- Role-based navigation
+- Improved form alignment and spacing
+- Responsive layout styling
+- Consistent buttons and interface components
 
-Navigation changes according to the current user's role.
+The frontend interfaces are connected to the backend
+application and PostgreSQL database.
 
-Protected routes prevent unauthorized users from
-accessing restricted pages.
+## Backend Implementation
 
-## Repair Request Workflow
+The backend uses Node.js and Express to handle application
+routes, authentication, user sessions, repair requests,
+and communication with the PostgreSQL database.
 
-1. A customer logs into the website.
-2. The customer completes and submits a repair request.
-3. Vehicle information and repair details are validated.
-4. The repair request is stored in PostgreSQL.
-5. The customer receives an on-screen confirmation.
-6. The repair request appears in the administrator dashboard.
-7. An administrator assigns the repair to a mechanic,
-   or a mechanic claims an available repair.
-8. The assigned repair appears in the mechanic dashboard.
-9. The mechanic changes the repair status to In Progress.
-10. The mechanic marks the repair as Completed.
-11. The customer can view the updated repair status
-    through the My Requests dashboard.
+Backend functionality includes:
 
-### Repair Statuses
+- Customer registration
+- User authentication
+- Password hashing using bcrypt
+- Session-based authentication
+- Role-based access restrictions
+- Guest repair request processing
+- Registered customer repair request processing
+- Vehicle information processing
+- Photo upload processing
+- Administrator job assignments
+- Mechanic job management
+- Repair status updates
+- Customer repair status retrieval
+- Email functionality
+- Password reset functionality
 
-- Pending
-- In Progress
-- Completed
+Protected application routes restrict access based on
+the authenticated user's role.
 
-Repair status changes are stored in PostgreSQL and
-displayed in the appropriate user dashboards.
+Submitting a repair request does not require authentication.
+However, authentication is required to access My Requests.
 
-## Database
+## Database Implementation
 
-The application uses PostgreSQL to store customer,
-vehicle, repair, mechanic, and authentication information.
-
-The current database schema includes nine tables:
-
-- customers
-- customer_credentials
-- customer_password_resets
-- vehicles
-- repair_requests
-- mechanics
-- mechanic_credentials
-- admins
-- admin_credentials
-
-Database relationships connect customers to vehicles,
-vehicles to repair requests, and repair requests to mechanics.
+PostgreSQL is used to store and manage application data.
 
 The database supports:
 
-- Customer registration and authentication
-- Administrator authentication
-- Mechanic authentication
-- Vehicle records
-- Repair request records
-- Repair descriptions
-- Urgent repair indicators
+- Customer information
+- Guest customer information
+- Customer credentials
+- Employee information
+- Vehicle information
+- Repair requests
 - Mechanic assignments
-- Repair status updates
-- Password reset token storage
-- Sample development records
+- Repair statuses
+- Relationships between customers, vehicles, repairs,
+  and employees
 
-## Testing Completed
+The database is shared by the customer, administrator,
+and mechanic interfaces.
 
-Integration testing was performed on Windows on
-November 25 and November 29, 2026.
+Changes made through one interface are reflected in the
+corresponding interfaces when updated data is retrieved.
 
-### Application and Database
+## Guest Repair Requests
 
-- Application started successfully
-- PostgreSQL connection verified
-- Database health check passed
-- Vehicle data API returned database records
-- Existing database schema updated successfully
-- Repair request records stored successfully
-- Database records displayed in user dashboards
+Guest repair request functionality was added on
+November 29, 2026.
 
-### Customer Functionality
+Guests can submit repair requests without logging in.
 
-- Customer registration
-- Customer login
-- Customer logout
-- Session-based navigation
-- Repair request submission
-- Repair confirmation page
-- Customer repair request history
-- Customer repair status tracking
-- Completed repair status displayed in customer dashboard
+Login is still required to view My Requests.
 
-### Administrator Functionality
+Guest submissions are kept separate from registered
+customer accounts.
 
-- Administrator login
-- Administrator dashboard access
-- Display of actual repair requests
-- Display of mechanic information
-- Repair assignment to a mechanic
+Guest repairs do not automatically appear in an account
+after registration or login.
 
-### Mechanic Functionality
+The database uses an is_guest column to distinguish guest
+customers from registered customers.
 
-- Mechanic login
-- Mechanic dashboard access
-- Display of available repair requests
-- Display of assigned repair requests
-- Claiming available repair jobs
-- Receiving administrator-assigned repairs
-- Repair status updates
-- Repair completion
+Email uniqueness is enforced for registered customer
+accounts through a conditional unique index.
 
-### Frontend Testing
+### Required Database Update After Pulling
 
-- Homepage layout
-- About page layout
-- Services page layout
-- Contact page interface
-- Repair Request form
-- Login interface
-- Registration interface
-- Forgot Password interface
-- Customer dashboard
-- Administrator dashboard
-- Mechanic dashboard
-- Repair Confirmation page
-- Dynamic navigation
-- Responsive layout checks
+1. Pull the latest code from GitHub.
+2. Open pgAdmin and select the existing project database.
+3. Open the Query Tool.
+4. Load the following SQL file:
 
-### Integration Testing Results
+   database/guest_repair_support.sql
 
-The core repair management workflow was successfully
-tested across the customer, administrator, and mechanic
-interfaces on November 29, 2026.
+5. Execute the entire SQL script.
+6. Restart the application using:
 
-A customer repair request was submitted, assigned to a
-mechanic, and updated to Completed.
+   npm start
 
-The completed status was successfully displayed in the
-customer dashboard.
+Run this update once on each existing local database.
 
-Contact form email and password reset functionality
-were successfully tested by a team member before the
-latest frontend integration.
+The script adds guest customer support without deleting
+existing customer records.
 
-Final email and password reset retesting is pending.
+Updating the application code alone does not update
+the PostgreSQL database.
 
-## Node.js Modules
+Guest repair functionality has been implemented.
+Additional local verification requires the database
+migration to be applied.
 
-- express - Web framework
-- ejs - Template engine
-- pg - PostgreSQL connection
-- dotenv - Environment variables
-- bcrypt - Password hashing
-- express-session - User session management
-- multer - File upload handling
-- nodemailer - Email functionality
+## Installation and Setup
 
-The built-in Node.js crypto module is also used to
-generate session secrets and unique identifiers.
+### 1. Clone the Repository
 
-## External Requirements
+    git clone https://github.com/AnnaWilliamsSCSU/auto-repair-service.git
 
-- Node.js
-- npm
-- PostgreSQL
-- Internet connection for the embedded Google Maps section
-- SMTP email configuration for email-related functionality
+Open the project directory.
 
-## How to Run
-
-### 1. Install Dependencies
-
-From the team-project directory:
+### 2. Install Dependencies
 
     npm install
 
-### 2. Set Up PostgreSQL
+This installs the application dependencies and
+automated testing dependencies.
 
-For a new database installation, connect to PostgreSQL:
+### 3. Configure PostgreSQL
 
-    psql -U postgres
+Create a PostgreSQL database for the application.
 
-Create the database:
+Execute the project database schema and any required
+database initialization scripts.
 
-    CREATE DATABASE shop_db;
+Load the provided test data if needed.
 
-Connect to the database:
+For existing project databases, execute:
 
-    \c shop_db
+    database/guest_repair_support.sql
 
-Create the database tables:
+This update is required for guest repair functionality.
 
-    \i database/schema.sql
+### 4. Configure Environment Variables
 
-Load sample data:
+Create a .env file in the project directory.
 
-    \i database/test_data.sql
+Configure the environment variables required by the
+application for:
 
-Run the SQL file commands from the team-project directory.
+- PostgreSQL database connection
+- Application port
+- Session secret
+- Email service credentials
+- Password reset configuration
 
-If the database already exists, review the database
-update instructions before resetting or recreating it.
-
-### 3. Configure Environment Variables
-
-Create a .env file in the team-project directory.
-
-Add the following variables:
-
-    DB_HOST=localhost
-    DB_PORT=5432
-    DB_USER=postgres
-    DB_PASSWORD=your_postgresql_password
-    DB_NAME=shop_db
-    SESSION_SECRET=your_generated_session_secret
-    PASSWORD_RESET_BASE_URL=http://localhost:3000
-    EMAIL_HOST=smtp.gmail.com
-    EMAIL_PORT=587
-    EMAIL_USER=youraddress@gmail.com
-    EMAIL_PASS=your_google_app_password
-    EMAIL_FROM=youraddress@gmail.com
-    EMAIL_TO=youraddress@gmail.com
-
-Each team member must generate their own session secret
-and configure their local PostgreSQL credentials.
-
-PASSWORD_RESET_BASE_URL must point to the computer
-hosting the Node.js application.
-
-For local development, use:
-
-    http://localhost:3000
-
-The .env file must not be committed to GitHub.
-
-### 4. Generate a Session Secret
-
-Run the following command in the project terminal:
-
-    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-
-Copy the generated string and add it to the .env file:
-
-    SESSION_SECRET=paste_your_generated_string_here
-
-The session secret signs session cookies so Express
-can detect unauthorized changes.
-
-Do not share session secrets or commit them to GitHub.
+Database credentials, email credentials, and session
+secrets should not be committed to GitHub.
 
 ### 5. Start the Application
 
-From the team-project directory:
+    npm start
+
+Alternatively:
 
     node app.js
 
-Open the website:
+Open the application in a web browser:
 
-http://localhost:3000
+    http://localhost:3000
 
-### 6. Test the Database Connection
+If a different application port is configured, use
+the corresponding local address.
 
-Database health check:
+### 6. Verify the Database Connection
 
-http://localhost:3000/db/health
-
-Expected result:
-
-    {"status":"ok","database":true}
-
-Vehicle data API:
-
-http://localhost:3000/api/db_test
-
-This endpoint returns vehicle records stored in PostgreSQL.
-
-Database test page:
-
-http://localhost:3000/db/db_test
-
-These endpoints are intended for development and testing.
+Use the application's database health functionality
+to verify that PostgreSQL is connected successfully.
 
 ### 7. Check the Current Login Session
 
-Session test endpoint:
+Open:
 
-http://localhost:3000/api/me
+    http://localhost:3000/api/me
 
 When a user is logged in, this endpoint returns
 the current user's session information.
@@ -494,219 +354,444 @@ the current user's session information.
 When no user is logged in, the endpoint returns
 a loggedIn value of false.
 
-## Database Update for Existing Installations
+## Application Workflow
 
-Updating schema.sql does not automatically modify
-existing PostgreSQL tables.
+### Guest Repair Request
 
-During development, additional database fields and
-password reset storage were introduced.
+1. The guest opens the Request Repair page.
+2. The guest enters contact and vehicle information.
+3. The guest selects the requested repair services.
+4. The guest selects a preferred drop-off date and time.
+5. The guest submits the repair request.
+6. The repair request is stored in PostgreSQL.
+7. The guest receives a repair confirmation.
 
-Connect to the existing database:
+Guest submissions remain separate from registered
+customer accounts.
 
-    psql -U postgres -d shop_db
+### Registered Customer Repair Request
 
-Check the repair_requests table:
+1. The customer creates an account or logs in.
+2. The customer opens the Request Repair page.
+3. The customer enters contact and vehicle information.
+4. The customer selects the requested repair services.
+5. The customer selects a preferred drop-off date and time.
+6. The customer submits the repair request.
+7. The repair request is stored in PostgreSQL.
+8. The customer receives a repair confirmation.
+9. The submitted request becomes available in My Requests.
 
-    \d repair_requests
+### Administrator Job Assignment
 
-If the description and urgent columns are missing,
-run the appropriate commands:
+1. The administrator logs in.
+2. The administrator views submitted repair requests.
+3. The administrator selects a repair request.
+4. The administrator assigns the repair to a mechanic.
+5. The assignment is stored in the database.
+6. The assigned repair becomes available to the mechanic.
 
-    ALTER TABLE repair_requests
-    ADD COLUMN description TEXT NOT NULL DEFAULT '';
+### Mechanic Repair Management
 
-    ALTER TABLE repair_requests
-    ALTER COLUMN description DROP DEFAULT;
+1. The mechanic logs in.
+2. The mechanic views available or assigned repair jobs.
+3. The mechanic selects a repair job.
+4. The mechanic updates the repair status.
+5. The updated status is stored in PostgreSQL.
+6. The registered customer can view the updated repair
+   status through My Requests.
 
-    ALTER TABLE repair_requests
-    ADD COLUMN urgent BOOL;
+## Email Functionality
 
-Only run the commands for columns that are missing.
-
-Verify the updated table structure:
-
-    \d repair_requests
-
-Existing installations should also verify that the
-customer_password_resets table is present.
-
-List the database tables:
-
-    \dt
-
-If the password reset table is missing, review the
-latest database/schema.sql file and apply the required
-table definition.
-
-These updates do not require deleting existing
-database records.
-
-To check the most recent repair request:
-
-    SELECT * FROM repair_requests
-    ORDER BY request_id DESC LIMIT 1;
-
-Exit PostgreSQL:
-
-    \q
-
-## Local Test Accounts
-
-Customer accounts can be created through the
-registration page.
-
-Administrator and mechanic accounts are stored
-in their respective database credential tables.
-
-If the sample SQL data contains placeholder password
-hashes, valid bcrypt hashes must be generated for
-local administrator and mechanic testing.
-
-Do not use plaintext passwords in database password
-hash fields.
-
-Do not commit personal credentials or local test
-passwords to GitHub.
-
-## Contact Form Email
-
-The contact form uses Nodemailer to send customer
-messages to the repair shop.
-
-The application also sends a confirmation email
-to the visitor after a successful contact submission.
-
-The Contact page displays sending, success, and
-error messages.
-
-### Email Setup
-
-1. Install the project dependencies:
-
-   npm install
-
-2. Add the email configuration to the .env file:
-
-   EMAIL_HOST=smtp.gmail.com
-   EMAIL_PORT=587
-   EMAIL_USER=youraddress@gmail.com
-   EMAIL_PASS=your_google_app_password
-   EMAIL_FROM=youraddress@gmail.com
-   EMAIL_TO=youraddress@gmail.com
-
-3. Enable two-step verification for the Gmail account,
-   if required, and generate a Google app password.
-
-4. Use the generated app password for EMAIL_PASS.
-
-5. Save the .env file and restart the server:
-
-   node app.js
+The application uses Nodemailer to support email
+communication.
 
 Email configuration is required to test actual
 email delivery.
 
+Email functionality includes repair-related communication
+and password reset support.
 
-## Guest Repair Requests
-
-Guests can submit repair requests without logging in. 
-Login is still required to view My Requests. 
-Guest submissions are kept separate from registered accounts.
-
-### Required Database Update After Pulling
-
-1. Pull the latest code.
-2. Open pgAdmin and select your project database.
-3. Open the Query Tool and load `db/guest_repair_support.sql`.
-4. Execute the entire script. This preserves existing data.
-5. Restart the server with `npm start`.
-
-Run this update once on each existing local database. 
-Updating code alone does not update the database.
-
-Guest repairs do not automatically appear in an account after registration or login.
-
+Final verification of actual email delivery depends on
+the configured email service and valid credentials.
 
 ## Password Reset
 
-The application supports password reset functionality
-for customer accounts.
+The application supports password reset functionality.
 
-Customers can request a password reset using the
-Forgot Password page.
+Users can access the password reset interface from
+the login page.
 
-The password reset process uses a temporary token
-with an expiration time.
+Actual password reset email delivery requires valid
+email service configuration.
 
-The customer can follow the reset link to create
-a new password.
+## Testing
 
-The password reset functionality requires:
+Testing was performed on November 29, 2026.
 
-- The customer_password_resets database table
-- A valid PASSWORD_RESET_BASE_URL
-- Working SMTP email configuration
+The testing process included:
 
-## Current Limitations and Remaining Work
+- Manual integration testing
+- Automated integration testing
+- Concurrency testing
+- Access restriction testing
+- CSS availability testing
+- Browser performance testing
 
-The core repair management functionality is implemented
-and has passed integration testing.
+Automated tests were executed before and after the
+latest backend changes were integrated.
 
-The following items remain:
+## Manual Integration Testing
 
-- Final contact email and password reset retesting
-- Guest repair submission without a customer account
-- Permanent repair photo storage and retrieval
-- Additional administrator account management functionality
-- Final responsive layout review
-- Final project documentation and presentation
+The complete repair workflow was tested across the
+customer, administrator, and mechanic interfaces.
 
-Repair request submissions currently require
-customer authentication.
+The following workflow was successfully completed:
 
-Photo upload handling is implemented for testing,
-but permanent photo storage is not implemented.
+1. A customer logged into the application.
+2. The customer submitted a new vehicle repair request.
+3. The repair request was stored in PostgreSQL.
+4. The administrator viewed the submitted repair request.
+5. The administrator assigned the request to a mechanic.
+6. The mechanic viewed the assigned repair job.
+7. The mechanic updated the repair status to Completed.
+8. The customer opened the My Requests page.
+9. The completed repair status was displayed correctly.
 
-The calendar and dropdown controls use native
-browser styling.
+Result: Passed.
 
-## Version Control
+This test confirmed that the customer, administrator,
+and mechanic interfaces communicate successfully with
+the backend and the shared PostgreSQL database.
 
-The project uses Git and GitHub for collaboration.
+The mechanic job functionality was also verified by
+the backend developer on November 29, 2026.
 
-Team members should:
+## Automated Testing
 
-- Pull the latest changes before starting development.
-- Coordinate changes to shared files.
-- Use descriptive commit messages.
-- Review changes before committing.
-- Resolve merge conflicts while preserving team contributions.
-- Test integrated functionality after merging changes.
-- Never commit the .env file or personal credentials.
+Jest and Supertest were used to perform automated
+application testing.
 
-The latest frontend and backend changes were
-successfully integrated into the main branch
-on November 29, 2026.
+The automated tests are located in:
 
-## Important Notes
+    tests/integration/access.test.js
+    tests/integration/concurrency.test.js
+    tests/integration/routes.test.js
 
-- Database test records are for development purposes.
-- The application is designed for a single repair shop.
-- The Google Maps location is used for demonstration.
-- Email functionality requires local SMTP configuration.
-- The database/drop_everything.sql script deletes all
-  database tables and their data.
-- Only use the database reset script when a complete
-  database reset is intended.
+The automated tests cover website routes, concurrent
+requests, access restrictions, and CSS availability.
 
-## Project Status
+### Initial Automated Test Results
 
-The core Auto Repair Service Website is implemented.
+Date: November 29, 2026
 
-Customer repair submissions, administrator assignments,
-mechanic job claiming, repair status updates, and customer
-repair tracking have been successfully integrated and tested.
+| Measurement        | Result        |
+| ------------------ | ------------- |
+| Test suites passed | 3             |
+| Test suites failed | 0             |
+| Tests passed       | 12            |
+| Tests failed       | 0             |
+| Total tests        | 12            |
+| Execution time     | 1.174 seconds |
+| Success rate       | 100%          |
 
-The project is currently in its final testing,
-documentation, and presentation stage.
+All automated tests passed successfully.
+
+### Final Automated Test Results
+
+Date: November 29, 2026
+
+The automated tests were executed again after pulling
+the latest backend changes, including the guest repair
+request implementation.
+
+| Measurement        | Result        |
+| ------------------ | ------------- |
+| Test suites passed | 3             |
+| Test suites failed | 0             |
+| Tests passed       | 12            |
+| Tests failed       | 0             |
+| Total tests        | 12            |
+| Snapshots          | 0             |
+| Execution time     | 0.973 seconds |
+| Success rate       | 100%          |
+
+### Results by Test Category
+
+| Test Category               | Passed | Failed |
+| --------------------------- | ------ | ------ |
+| Website Routes              | 7      | 0      |
+| Concurrency                 | 2      | 0      |
+| Access Restrictions and CSS | 3      | 0      |
+| Total                       | 12     | 0      |
+
+All three automated test suites passed successfully
+after integration of the latest backend changes.
+
+The final automated test results were:
+
+    Test Suites: 3 passed, 3 total
+    Tests:       12 passed, 12 total
+    Snapshots:   0 total
+    Time:        0.973 s
+
+The automated test files and testing dependencies
+were successfully committed and pushed to GitHub.
+
+Commit: 29e2550
+
+Commit message: Add automated application tests
+
+## Running Automated Tests
+
+Install the required dependencies:
+
+    npm install
+
+Run all automated test suites:
+
+    npx jest
+
+Jest displays the number of passed and failed tests,
+test suites, and total execution time.
+
+### Running Individual Test Suites
+
+Website route tests:
+
+    npx jest tests/integration/routes.test.js
+
+Concurrency tests:
+
+    npx jest tests/integration/concurrency.test.js
+
+Access restriction and CSS tests:
+
+    npx jest tests/integration/access.test.js
+
+## Website Route Testing
+
+Website route testing was performed to verify that
+application routes respond successfully.
+
+Seven automated route tests were executed.
+
+Results:
+
+- Tests passed: 7 out of 7
+- Tests failed: 0
+
+All website route tests passed successfully.
+
+## Concurrency Testing
+
+Concurrency testing was performed to evaluate how the
+application handles multiple requests during the same
+period of time.
+
+Two automated concurrency tests were executed.
+
+Results:
+
+- Tests passed: 2 out of 2
+- Tests failed: 0
+
+The application successfully handled the concurrent
+requests included in the automated test scenarios.
+
+## Access Restriction and CSS Testing
+
+Access restriction testing was performed to verify
+protected application functionality.
+
+Testing also included verification that the
+application's CSS resources were accessible.
+
+Results:
+
+- Tests passed: 3 out of 3
+- Tests failed: 0
+
+All tests in the combined access restriction and
+CSS test suite passed successfully.
+
+## Unit Testing
+
+The current automated testing implementation focuses
+on application routes, integration behavior, concurrent
+requests, access restrictions, and CSS availability.
+
+Although Jest supports unit testing, the current three
+test suites are located in the integration test directory.
+
+Separate isolated unit tests for individual application
+functions are not included in the verified test results.
+
+## Browser Performance Testing
+
+Browser performance testing was performed using the
+Network tab in Google Chrome Developer Tools on
+November 29, 2026.
+
+The following loading times were recorded directly
+from the browser during local application testing.
+
+| Application Page   | Recorded Loading Time   |
+| ------------------ | ----------------------- |
+| Home               | 1,180 ms (1.18 seconds) |
+| Services           | 154 ms                  |
+| Contact            | 100 ms                  |
+| Mechanic Dashboard | 56 ms                   |
+| Request Repair     | 69 ms                   |
+| My Requests        | 57 ms                   |
+
+The homepage had the longest recorded loading time
+at 1.18 seconds.
+
+All other tested pages recorded loading times below
+200 milliseconds.
+
+The Mechanic Dashboard had the shortest recorded
+loading time at 56 milliseconds.
+
+These measurements demonstrate that the tested
+application pages loaded successfully and responded
+quickly in the local development environment.
+
+The recorded values represent browser measurements
+from the testing session.
+
+Loading times may vary depending on the device,
+network connection, browser cache, and deployment
+environment.
+
+## Testing Summary
+
+| Testing Category                 | Status                  |
+| -------------------------------- | ----------------------- |
+| Customer Repair Request          | Passed                  |
+| Administrator Job Assignment     | Passed                  |
+| Mechanic Repair Status Update    | Passed                  |
+| Customer Repair Status Retrieval | Passed                  |
+| Database Integration             | Passed                  |
+| Website Route Testing            | 7/7 Passed              |
+| Concurrency Testing              | 2/2 Passed              |
+| Access Restrictions and CSS      | 3/3 Passed              |
+| Automated Testing                | 12/12 Passed            |
+| Final Automated Execution Time   | 0.973 seconds           |
+| Browser Performance Testing      | Completed               |
+| Guest Repair Implementation      | Completed               |
+| Guest Repair Local Verification  | Pending Database Update |
+| Separate Isolated Unit Testing   | Not Included            |
+| Final Contact Email Testing      | Pending Verification    |
+| Final Password Reset Testing     | Pending Verification    |
+| Final Responsive Layout Review   | Pending Review          |
+
+The core repair management workflow was successfully
+tested across all three registered application roles.
+
+All 12 automated tests passed after integration of
+the latest backend changes.
+
+## Security
+
+The application includes the following security features:
+
+- Password hashing using bcrypt
+- Session-based authentication
+- Role-based authorization
+- Protected application routes
+- Environment variables for sensitive credentials
+- File upload size restrictions
+- Parameterized database queries
+- Unique email enforcement for registered accounts
+- Separation of guest and registered customer records
+
+Additional security testing and production-level
+security improvements may be considered in future
+development.
+
+## Remaining Work
+
+The main application functionality has been implemented
+and successfully tested.
+
+The remaining items include final verification,
+documentation, and presentation preparation.
+
+- Apply the guest repair database update to existing
+  local development databases
+- Complete local verification of guest repair submissions
+- Complete final contact email functionality testing
+- Complete final password reset functionality testing
+- Review permanent storage and retrieval of uploaded
+  vehicle photos
+- Review additional administrator account management
+  functionality
+- Complete final responsive layout review
+- Complete final review of application documentation
+- Update the Software Requirements Specification
+  to reflect the implemented functionality
+- Prepare the final project presentation and demonstration
+
+Guest repair request implementation is no longer
+listed as an unfinished development task.
+
+## Current Project Status
+
+As of November 29, 2026, the core application is
+functional.
+
+The customer, administrator, and mechanic interfaces
+are connected to the backend and PostgreSQL database.
+
+The complete repair workflow, from customer request
+submission to mechanic completion and customer status
+tracking, has been successfully demonstrated.
+
+Guest repair request functionality has been added
+to allow repair submissions without authentication.
+
+All 12 automated tests across three test suites
+passed successfully after the latest backend changes
+were integrated.
+
+The final automated test execution time was
+0.973 seconds, with a 100% success rate.
+
+Browser performance testing was completed using
+Google Chrome Developer Tools, with recorded page
+loading times ranging from 56 milliseconds to
+1.18 seconds.
+
+The automated tests and testing dependencies have
+been successfully pushed to GitHub.
+
+The project is currently in its final verification,
+documentation, and presentation preparation stage.
+
+## Future Improvements
+
+Possible future improvements include:
+
+- Additional isolated unit tests
+- Expanded automated integration testing
+- Expanded security testing
+- Improved photo storage management
+- Additional administrator management features
+- Extended repair history functionality
+- Additional customer notifications
+- Production deployment
+- Expanded performance testing in a production
+  environment
+
+## Academic Purpose
+
+This application was developed as a team project
+for CSC 330 - Software Design & Development at
+Southern Connecticut State University.
+
+The project demonstrates frontend development,
+backend development, relational database design,
+authentication, role-based authorization, software
+integration, automated testing, concurrency testing,
+and browser performance evaluation.
