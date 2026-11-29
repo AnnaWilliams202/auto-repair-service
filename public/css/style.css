@@ -1407,3 +1407,836 @@ label:has(input[type="checkbox"]) input {
 .auth-back a:hover {
     text-decoration: underline;
 }
+/* =========================================
+   CONTACT PAGE
+   ========================================= */
+
+.contact-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #191a1c;
+    color: white;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* Hero Banner */
+
+.contact-hero {
+    width: 100%;
+    min-height: 440px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    background-color: #191a1c;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.65) 0%,
+            rgba(0, 0, 0, 0.25) 45%,
+            rgba(0, 0, 0, 0) 75%
+        ),
+        url("../images/contact-hero.jpeg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    border-bottom: 2px solid #c82030;
+    box-sizing: border-box;
+}
+
+.contact-hero-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 6%;
+    box-sizing: border-box;
+}
+
+.contact-label {
+    display: inline-block;
+    color: #ff5353;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.contact-hero h2 {
+    color: white;
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 16px 0;
+}
+
+.contact-hero p {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0;
+}
+
+/* Contact Content */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    box-sizing: border-box;
+}
+
+/* Contact Information */
+
+.contact-information {
+    background: transparent;
+    color: white;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.contact-information h3 {
+    color: white;
+    font-size: 32px;
+    margin: 12px 0 18px;
+}
+
+.contact-information p {
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.contact-info-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #444;
+}
+
+.contact-info-item h4 {
+    color: white;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.contact-info-item p {
+    margin: 0;
+}
+
+/* Request Repair Button */
+
+.contact-repair-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 24px;
+    background: #c82030;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-repair-button:hover {
+    background: #a61926;
+    color: white;
+}
+
+/* White Contact Form Card */
+
+.contact-card {
+    background: #ffffff;
+    color: #222;
+    padding: 35px;
+    border: none;
+    border-top: 4px solid #c82030;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.contact-card h3 {
+    color: #222;
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.contact-card > p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Form Fields */
+
+.contact-form {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.contact-form label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    background: #f7f7f7;
+    color: #222;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #777;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #c82030;
+    outline-offset: 1px;
+    border-color: #c82030;
+    background: white;
+}
+
+/* Send Message Button */
+
+.contact-form .contact-submit-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #c82030;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form .contact-submit-button:hover {
+    background: #a61926;
+}
+
+.contact-form .contact-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form Messages */
+
+.contact-sending-status {
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.contact-sending-status:empty {
+    display: none;
+}
+
+.contact-card .auth-error {
+    background: #fde8e8;
+    color: #a61926;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.contact-card .auth-success {
+    background: #e5f5e9;
+    color: #246b36;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+/* Responsive Contact Page */
+
+@media (max-width: 800px) {
+
+    .contact-hero {
+        min-height: 320px;
+        background-position: 65% top;
+    }
+
+    .contact-hero-content {
+        padding: 35px 25px;
+    }
+
+    .contact-hero h2 {
+        font-size: 34px;
+        max-width: 60%;
+    }
+
+    .contact-hero p {
+        font-size: 15px;
+        max-width: 55%;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 35px 20px;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
+
+    .contact-information h3 {
+        font-size: 28px;
+    }
+}
+/* =========================================
+   CUSTOMER DASHBOARD - MY REPAIR REQUESTS
+   ========================================= */
+
+.customer-dashboard {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 30px 60px;
+    background: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* Dashboard Heading */
+
+.customer-dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.customer-dashboard-label {
+    display: inline-block;
+    color: #c82030;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.customer-dashboard-heading h2 {
+    color: #222;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.customer-dashboard-heading p {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* New Repair Request Button */
+
+.customer-new-request {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #c82030;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.customer-new-request:hover {
+    background: #a61926;
+    color: white;
+}
+
+/* Dashboard Summary */
+
+.customer-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.customer-summary-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e0e0e0;
+    border-top: 3px solid #c82030;
+    border-radius: 7px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.customer-summary-card span {
+    display: block;
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.customer-summary-card strong {
+    display: block;
+    color: #222;
+    font-size: 32px;
+}
+
+/* Repair Request List */
+
+.customer-request-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.customer-request-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    border-left: 4px solid #c82030;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Request Card Header */
+
+.customer-request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.customer-request-number {
+    color: #777;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.customer-request-header h3 {
+    color: #222;
+    font-size: 23px;
+    margin: 8px 0 0;
+}
+
+/* Status and Priority Badges */
+
+.customer-request-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.customer-dashboard .customer-status,
+.customer-dashboard .customer-urgent {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.customer-dashboard .customer-status {
+    background: #eeeeee;
+    color: #555;
+}
+
+.customer-dashboard .status-pending {
+    background: #fff0cc;
+    color: #946200;
+}
+
+.customer-dashboard .status-in_progress {
+    background: #e1edff;
+    color: #2057a5;
+}
+
+.customer-dashboard .status-completed,
+.customer-dashboard .status-complete {
+    background: #e2f4e7;
+    color: #25713a;
+}
+
+.customer-dashboard .customer-urgent {
+    background: #fde4e4;
+    color: #b91c1c;
+}
+
+/* Request Details */
+
+.customer-request-details {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 0.7fr;
+    gap: 20px;
+    margin: 0;
+    padding: 24px 0;
+}
+
+.customer-request-details dt {
+    color: #777;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.customer-request-details dd {
+    color: #222;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Problem Description */
+
+.customer-request-description {
+    background: #f5f5f5;
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    padding: 18px;
+}
+
+.customer-request-description h4 {
+    color: #555;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+}
+
+.customer-request-description p {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Empty Request State */
+
+.customer-empty-state {
+    background: white;
+    padding: 50px 25px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.customer-empty-state h3 {
+    color: #222;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.customer-empty-state p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Responsive Customer Dashboard */
+
+@media (max-width: 850px) {
+
+    .customer-dashboard {
+        padding: 35px 20px;
+    }
+
+    .customer-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .customer-dashboard-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .customer-dashboard-heading h2 {
+        font-size: 28px;
+    }
+
+    .customer-request-details {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .customer-dashboard {
+        padding: 25px 15px;
+    }
+
+    .customer-summary-card {
+        padding: 18px;
+    }
+
+    .customer-summary-card strong {
+        font-size: 26px;
+    }
+
+    .customer-request-card {
+        padding: 20px;
+    }
+
+    .customer-request-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .customer-request-details {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-new-request {
+        text-align: center;
+        white-space: normal;
+    }
+}
+/* =========================================
+   REPAIR REQUEST CONFIRMATION
+   ========================================= */
+
+.confirmation-page {
+    width: 100%;
+    max-width: none;
+    min-height: 75vh;
+    margin: 0;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f3f3;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* Confirmation Card */
+
+.confirmation-card {
+    width: 100%;
+    max-width: 580px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #c82030;
+    border-radius: 9px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Success Icon */
+
+.confirmation-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    background: #e5f4e9;
+    color: #278344;
+    border: 2px solid #bce2c6;
+    border-radius: 50%;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.confirmation-label {
+    display: block;
+    color: #278344;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.confirmation-card h2 {
+    color: #222;
+    font-size: 36px;
+    margin: 12px 0 18px;
+}
+
+.confirmation-message {
+    color: #333;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.confirmation-subtitle {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+/* Next Steps */
+
+.confirmation-next {
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.confirmation-next h3 {
+    color: #222;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.confirmation-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.confirmation-step:last-child {
+    margin-bottom: 0;
+}
+
+.confirmation-step > span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: #202124;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.confirmation-step h4 {
+    color: #333;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.confirmation-step p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Navigation Buttons */
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirmation-primary-button,
+.confirmation-secondary-button {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.confirmation-primary-button {
+    background: #c82030;
+    color: white;
+    border: 1px solid #c82030;
+}
+
+.confirmation-primary-button:hover {
+    background: #a61926;
+    color: white;
+}
+
+.confirmation-secondary-button {
+    background: white;
+    color: #333;
+    border: 1px solid #cccccc;
+}
+
+.confirmation-secondary-button:hover {
+    background: #eeeeee;
+    color: #222;
+}
+
+/* Responsive Confirmation Page */
+
+@media (max-width: 600px) {
+
+    .confirmation-page {
+        padding: 30px 15px;
+    }
+
+    .confirmation-card {
+        padding: 28px 22px;
+    }
+
+    .confirmation-card h2 {
+        font-size: 30px;
+    }
+
+    .confirmation-next {
+        padding: 18px;
+    }
+
+    .confirmation-message {
+        font-size: 15px;
+    }
+}

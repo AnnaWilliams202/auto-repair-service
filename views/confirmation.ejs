@@ -1,22 +1,96 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Repair Request Confirmation</h2>
+<main class="confirmation-page">
 
-    <p>Thank you for choosing Auto Repair Service!</p>
+    <section class="confirmation-card">
 
-    <p>
-        Your repair request has been received.
-        Our team will review your information and
-        contact you with further details.
-    </p>
+        <div class="confirmation-icon">
+            &#10003;
+        </div>
 
-    <p>
-        You will receive a confirmation email once
-        your request has been processed.
-    </p>
+        <span class="confirmation-label">
+            REQUEST RECEIVED
+        </span>
 
-    <a href="/">Return to Homepage</a>
+        <h2>Thank You!</h2>
+
+        <p class="confirmation-message">
+            Your repair request has been successfully submitted.
+        </p>
+
+        <p class="confirmation-subtitle">
+            Thank you for choosing Auto Repair Service.
+        </p>
+
+        <div class="confirmation-next">
+
+            <h3>What Happens Next?</h3>
+
+            <div class="confirmation-step">
+
+                <span>1</span>
+
+                <div>
+                    <h4>Request Review</h4>
+                    <p>
+                        Our team will review your repair request
+                        and vehicle information.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="confirmation-step">
+
+                <span>2</span>
+
+                <div>
+                    <h4>Service Confirmation</h4>
+                    <p>
+                        Our team will contact you with
+                        further details about your repair.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="confirmation-step">
+
+                <span>3</span>
+
+                <div>
+                    <h4>Repair Progress</h4>
+                    <p>
+                        Registered customers can track their
+                        repair status through My Requests.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="confirmation-actions">
+
+            <% if (typeof currentUser !== "undefined" &&
+                   currentUser &&
+                   currentUser.role === "customer") { %>
+
+                <a href="/my-requests"
+                   class="confirmation-primary-button">
+                    View My Requests
+                </a>
+
+            <% } %>
+
+            <a href="/" class="confirmation-secondary-button">
+                Return to Homepage
+            </a>
+
+        </div>
+
+    </section>
+
 </main>
 
 <%- include("partials/footer") %>

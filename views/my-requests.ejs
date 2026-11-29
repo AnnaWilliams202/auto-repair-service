@@ -1,35 +1,185 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>My Repair Requests</h2>
+<main class="customer-dashboard">
+
+    <section class="customer-dashboard-heading">
+
+        <div>
+
+            <span class="customer-dashboard-label">
+                CUSTOMER PORTAL
+            </span>
+
+            <h2>My Repair Requests</h2>
+
+            <p>
+                View and track your vehicle service requests.
+            </p>
+
+        </div>
+
+        <a href="/request" class="customer-new-request">
+            + New Repair Request
+        </a>
+
+    </section>
+
+    <section class="customer-summary">
+
+        <div class="customer-summary-card">
+
+            <span>Total Requests</span>
+
+            <strong><%= requests.length %></strong>
+
+        </div>
+
+        <div class="customer-summary-card">
+
+            <span>Pending</span>
+
+            <strong>
+                <%= requests.filter(request =>
+                    request.status === "pending").length %>
+            </strong>
+
+        </div>
+
+        <div class="customer-summary-card">
+
+            <span>In Progress</span>
+
+            <strong>
+                <%= requests.filter(request =>
+                    request.status === "in_progress").length %>
+            </strong>
+
+        </div>
+
+        <div class="customer-summary-card">
+
+            <span>Completed</span>
+
+            <strong>
+                <%= requests.filter(request =>
+                    request.status === "completed" ||
+                    request.status === "complete").length %>
+            </strong>
+
+        </div>
+
+    </section>
 
     <% if (requests.length === 0) { %>
-        <p>You haven’t submitted any repair requests yet.</p>
-        <a href="/request">Request a Repair</a>
+
+        <section class="customer-empty-state">
+
+            <h3>No Repair Requests Yet</h3>
+
+            <p>
+                You haven't submitted any repair requests yet.
+                Submit your first request to get started.
+            </p>
+
+            <a href="/request" class="customer-new-request">
+                Request a Repair
+            </a>
+
+        </section>
+
     <% } else { %>
-        <% for (const [index, request] of requests.entries()) { %>
-            <article>
-                <h3>Request #<%= index + 1 %> · <%= request.issue %></h3>
 
-                <dl>
-                    <dt>Vehicle</dt>
-                    <dd><%= [request.year, request.make, request.model].filter(Boolean).join(" ") %></dd>
+        <section class="customer-request-list">
 
-                    <dt>Problem description</dt>
-                    <dd><%= request.description || "No description provided" %></dd>
+            <% for (const [index, request] of requests.entries()) { %>
 
-                    <dt>Status</dt>
-                    <dd><%= request.status.replace(/_/g, " ") %></dd>
+                <article class="customer-request-card">
 
-                    <dt>Preferred drop-off</dt>
-                    <dd><%= request.dropoff || "Not specified" %></dd>
+                    <div class="customer-request-header">
 
-                    <dt>Urgent repair</dt>
-                    <dd><%= request.urgent ? "Yes" : "No" %></dd>
-                </dl>
-            </article>
-        <% } %>
+                        <div>
+
+                            <span class="customer-request-number">
+                                REQUEST #<%= index + 1 %>
+                            </span>
+
+                            <h3><%= request.issue %></h3>
+
+                        </div>
+
+                        <div class="customer-request-badges">
+
+                            <span class="customer-status status-<%= request.status %>">
+                                <%= request.status.replace(/_/g, " ") %>
+                            </span>
+
+                            <% if (request.urgent) { %>
+
+                                <span class="customer-urgent">
+                                    Urgent
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="customer-request-details">
+
+                        <div>
+
+                            <dt>Vehicle</dt>
+
+                            <dd>
+                                <%= [request.year, request.make,
+                                    request.model].filter(Boolean).join(" ")
+                                %>
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Preferred Drop-off</dt>
+
+                            <dd>
+                                <%= request.dropoff || "Not specified" %>
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Urgent Repair</dt>
+
+                            <dd>
+                                <%= request.urgent ? "Yes" : "No" %>
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="customer-request-description">
+
+                        <h4>Problem Description</h4>
+
+                        <p>
+                            <%= request.description ||
+                                "No description provided" %>
+                        </p>
+
+                    </div>
+
+                </article>
+
+            <% } %>
+
+        </section>
+
     <% } %>
+
 </main>
 
 <%- include("partials/footer") %>

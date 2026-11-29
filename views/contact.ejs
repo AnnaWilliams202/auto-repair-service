@@ -1,60 +1,141 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Contact Us</h2>
+<main class="contact-page">
 
-    <p>
-        Have a question about our services?
-        Send us a message using the form below.
-    </p>
+    <section class="contact-hero">
 
-    <% if (typeof error !== "undefined" && error) { %>
-        <p role="alert" class="error">
-            <%= error %>
-        </p>
-    <% } %>
+        <div class="contact-hero-content">
 
-    <% if (typeof success !== "undefined" && success) { %>
-        <p role="status" class="success">
-            <%= success %>
-        </p>
-    <% } %>
+            <span class="contact-label">CUSTOMER SUPPORT</span>
 
-    <form id="contactForm" action="/contact" method="POST">
-        <label for="name">Full Name:</label>
-        <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            maxlength="100"
-            required
-        >
+            <h2>Let's Get in Touch.</h2>
 
-        <label for="email">Email:</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            maxlength="254"
-            required
-        >
+            <p>Professional service starts with a conversation.</p>
 
-        <label for="message">Message:</label>
-        <textarea
-            id="message"
-            name="message"
-            maxlength="5000"
-            required
-        ></textarea>
+        </div>
 
-        <button id="sendButton" type="submit">
-            Send Message
-        </button>
+    </section>
 
-        <p id="sendingStatus" role="status"></p>
-    </form>
+    <section class="contact-layout">
+
+        <div class="contact-information">
+
+            <span class="contact-label">HERE FOR YOU</span>
+
+            <h3>How Can We Help?</h3>
+
+            <p>
+                Whether you have a question about maintenance,
+                repairs, or an existing service request,
+                our team is here to help.
+            </p>
+
+            <div class="contact-info-item">
+                <h4>Service Inquiries</h4>
+                <p>
+                    Learn more about our automotive repairs,
+                    diagnostics and maintenance services.
+                </p>
+            </div>
+
+            <div class="contact-info-item">
+                <h4>Customer Support</h4>
+                <p>
+                    Get assistance with existing repair requests
+                    and vehicle service information.
+                </p>
+            </div>
+
+            <div class="contact-info-item">
+                <h4>Need a Repair?</h4>
+                <p>
+                    Submit a service request directly
+                    through our website.
+                </p>
+            </div>
+
+            <a href="/request" class="contact-repair-button">
+                Request a Repair
+            </a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h3>Send Us a Message</h3>
+
+            <p>Complete the form below to contact our team.</p>
+
+            <% if (typeof error !== "undefined" && error) { %>
+                <p role="alert" class="auth-error">
+                    <%= error %>
+                </p>
+            <% } %>
+
+            <% if (typeof success !== "undefined" && success) { %>
+                <p role="status" class="auth-success">
+                    <%= success %>
+                </p>
+            <% } %>
+
+            <form id="contactForm"
+                  action="/contact"
+                  method="POST"
+                  class="contact-form">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+
+                <label for="message">Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="How can we help you?"
+                    maxlength="5000"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button
+                    id="sendButton"
+                    type="submit"
+                    class="contact-submit-button">
+                    Send Message
+                </button>
+
+                <p id="sendingStatus"
+                   class="contact-sending-status"
+                   role="status">
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
 </main>
 
 <script>
@@ -65,7 +146,8 @@
     contactForm.addEventListener("submit", () => {
         sendButton.disabled = true;
         sendButton.textContent = "Sending...";
-        sendingStatus.textContent = "Please wait while we send your message.";
+        sendingStatus.textContent =
+            "Please wait while we send your message.";
     });
 
     window.addEventListener("pageshow", () => {
