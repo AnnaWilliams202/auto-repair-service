@@ -1,44 +1,70 @@
 <%- include("partials/header") %>
 
-<main>
-    <h2>Log In</h2>
-    <p>Access your Auto Repair Service account.</p>
+<main class="auth-page">
 
-    <% if (typeof error !== "undefined" && error) { %>
-        <p role="alert" style="color: red;">
-            <%= error %>
-        </p>
-    <% } %>
+    <section class="auth-card">
 
-    <form action="/login" method="POST">
-        <label for="username">Email or username</label>
-        <input
-            type="text"
-            id="username"
-            name="username"
-            autocomplete="username"
-            maxlength="100"
-            required
-        >
+        <div class="auth-heading">
+            <span class="section-label">Your Account</span>
+            <h2>Welcome Back</h2>
+            <p>Log in to access your Auto Repair Service account.</p>
+        </div>
 
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            autocomplete="current-password"
-            required
-        >
+        <% if (typeof error !== "undefined" && error) { %>
+            <p role="alert" class="auth-error">
+                <%= error %>
+            </p>
+        <% } %>
 
-        <button type="submit">Log In</button>
-    </form>
+        <form action="/login" method="POST" class="auth-form">
 
-    <p><a href="/forgot-password">Forgot your password?</a></p>
+            <label for="username">Email or Username</label>
 
-    <p>
-        New customer?
-        <a href="/register">Create an account</a>.
-    </p>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your email or username"
+                autocomplete="username"
+                maxlength="100"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <div class="auth-forgot">
+                <a href="/forgot-password">
+                    Forgot your password?
+                </a>
+            </div>
+
+            <button type="submit" class="auth-button">
+                Log In
+            </button>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <div class="auth-bottom">
+            <p>New customer?</p>
+
+            <a href="/register" class="auth-secondary-button">
+                Create an Account
+            </a>
+        </div>
+
+    </section>
+
 </main>
 
 <%- include("partials/footer") %>

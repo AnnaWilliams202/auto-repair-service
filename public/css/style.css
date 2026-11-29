@@ -1144,3 +1144,266 @@ label:has(input[type="checkbox"]) input {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================
+   AUTHENTICATION PAGES
+   ========================================= */
+
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 60px 20px;
+    background: #f5f5f5;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #ffffff;
+    color: #222;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #c82030;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+/* Authentication Heading */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading .section-label {
+    color: #c82030;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.auth-heading h2 {
+    font-size: 32px;
+    color: #222;
+    margin: 12px 0;
+}
+
+.auth-heading p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Authentication Form */
+
+.auth-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.auth-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fafafa;
+    color: #222;
+    font-size: 14px;
+}
+
+.auth-form input:focus {
+    outline: 2px solid #c82030;
+    outline-offset: 1px;
+    border-color: #c82030;
+    background: white;
+}
+
+/* Forgot Password Link */
+
+.auth-forgot {
+    text-align: right;
+    margin-bottom: 22px;
+}
+
+.auth-forgot a {
+    color: #c82030;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.auth-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* Primary Authentication Button */
+
+.auth-form .auth-button {
+    width: 100%;
+    padding: 14px;
+    background: #c82030;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-form .auth-button:hover {
+    background: #a61926;
+}
+
+/* Authentication Footer */
+
+.auth-divider {
+    height: 1px;
+    background: #e0e0e0;
+    margin: 28px 0;
+}
+
+.auth-bottom {
+    text-align: center;
+}
+
+.auth-bottom p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.auth-secondary-button {
+    display: block;
+    padding: 13px;
+    border: 1px solid #222;
+    border-radius: 5px;
+    color: #222;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.auth-secondary-button:hover {
+    background: #222;
+    color: white;
+}
+
+/* Authentication Error Messages */
+
+.auth-error {
+    padding: 12px;
+    background: #fff0f0;
+    color: #b91c1c;
+    border: 1px solid #f5bcbc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Authentication Success Messages */
+
+.auth-success {
+    padding: 15px;
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Responsive Authentication Layout */
+
+@media (max-width: 600px) {
+
+    .auth-page {
+        padding: 35px 15px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-heading h2 {
+        font-size: 28px;
+    }
+}
+
+/* =========================================
+   CUSTOMER REGISTRATION
+   ========================================= */
+
+.register-card {
+    max-width: 760px;
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.auth-field {
+    min-width: 0;
+}
+
+.register-grid input {
+    margin-bottom: 0;
+}
+
+.auth-help {
+    color: #666;
+    font-size: 13px;
+    margin: 15px 0 25px;
+    line-height: 1.5;
+}
+
+/* Responsive Registration Layout */
+
+@media (max-width: 600px) {
+
+    .register-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+}
+/* Password Reset Navigation */
+
+.auth-back {
+    margin-top: 20px;
+}
+
+.auth-back a {
+    color: #c82030;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-back a:hover {
+    text-decoration: underline;
+}
