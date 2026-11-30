@@ -88,88 +88,88 @@
 
                             <td>
                                 <%= request.dropoff_time
-                                    ? new Date(request.dropoff_time).toLocaleString()
-                                    : "Not scheduled" %>
-                            </td>
+                            ? new Date(request.dropoff_time).toLocaleString()
+                            : "Not scheduled" %>
+                        </td>
 
-                            <td>
-                                <% if (request.urgent === true) { %>
-                                    <span class="priority-urgent">
-                                        Urgent
-                                    </span>
-                                <% } else if (request.urgent === false) { %>
-                                    <span class="priority-normal">
-                                        Standard
-                                    </span>
-                                <% } else { %>
-                                    Not specified
-                                <% } %>
-                            </td>
-
-                            <td>
-                                <%= request.mechanic_name || "Unassigned" %>
-                            </td>
-
-                            <td>
-
-                                <span class="job-status <%= request.status %>">
-
-                                    <% if (request.status === "pending") { %>
-                                        Pending
-                                    <% } else if (request.status === "in_progress") { %>
-                                        In Progress
-                                    <% } else if (request.status === "completed") { %>
-                                        Completed
-                                    <% } else { %>
-                                        <%= request.status %>
-                                    <% } %>
-
+                        <td>
+                            <% if (request.urgent === true) { %>
+                                <span class="priority-urgent">
+                                    Urgent
                                 </span>
+                            <% } else if (request.urgent === false) { %>
+                                <span class="priority-normal">
+                                    Standard
+                                </span>
+                            <% } else { %>
+                                Not specified
+                            <% } %>
+                        </td>
 
-                            </td>
+                        <td>
+                            <%= request.mechanic_name || "Unassigned" %>
+                        </td>
 
-                            <td>
+                        <td>
 
-                                <% if (request.status !== "completed") { %>
+                            <span class="job-status <%= request.status %>">
 
-                                    <form class="assignment-controls" method="post" action="/admin/requests/<%= request.request_id %>/assign">
-                                        <input type="hidden" name="previousMechanic" value="<%= request.mechanic_id ?? '' %>">
+                                <% if (request.status === "pending") { %>
+                                    Pending
+                                <% } else if (request.status === "in_progress") { %>
+                                    In Progress
+                                <% } else if (request.status === "completed") { %>
+                                    Completed
+                                <% } else { %>
+                                    <%= request.status %>
+                                <% } %>
 
-                                        <select required name="mechanicId"
-                                                class="dashboard-select"
-                                                aria-label="Select mechanic for ticket <%= request.request_id %>">
+                            </span>
 
-                                            <option value="">
-                                                Select Mechanic
+                        </td>
+
+                        <td>
+
+                            <% if (request.status !== "completed") { %>
+
+                                <form class="assignment-controls" method="post" action="/admin/requests/<%= request.request_id %>/assign">
+                                    <input type="hidden" name="previousMechanic" value="<%= request.mechanic_id ?? '' %>">
+
+                                    <select required name="mechanicId"
+                                        class="dashboard-select"
+                                        aria-label="Select mechanic for ticket <%= request.request_id %>">
+
+                                        <option value="">
+                                        Select Mechanic
+                                        </option>
+
+                                        <% mechanics.forEach(function(mechanic) { %>
+
+                                            <option
+                                            value="<%= mechanic.mechanic_id %>"
+                                            <%= request.mechanic_id === mechanic.mechanic_id ? "selected" : "" %>>
+
+                                            <%= mechanic.name %>
+
                                             </option>
 
-                                            <% mechanics.forEach(function(mechanic) { %>
+                                        <% }); %>
 
-                                                <option
-                                                    value="<%= mechanic.mechanic_id %>"
-                                                    <%= request.mechanic_id === mechanic.mechanic_id ? "selected" : "" %>>
+                                    </select>
 
-                                                    <%= mechanic.name %>
+                                    <button type="submit" class="dashboard-button"<% if (!mechanics.length) { %> disabled<% } %>>
+                                        Assign
+                                    </button>
 
-                                                </option>
+                                </form>
 
-                                            <% }); %>
+                            <% } else { %>
 
-                                        </select>
+                                Completed
 
-                                        <button type="submit" class="dashboard-button"<% if (!mechanics.length) { %> disabled<% } %>>
-                                            Assign
-                                        </button>
+                            <% } %>
 
-                                    </form>
-
-                                <% } else { %>
-
-                                    Completed
-
-                                <% } %>
-
-                            </td>
+                        </td>
 
                         </tr>
 
@@ -232,6 +232,82 @@
 
         </div>
 
+    </section>
+
+    <section id="accounts" class="dashboard-section">
+        <h3>User Accounts</h3>
+
+        <form method="post" action="/admin/accounts">
+            <input type="hidden" name="formToken" value="<%= adminAccountToken %>">
+
+            <label for="account-role">Account type</label>
+            <select id="account-role" name="role" required>
+                <option value="customer">Customer</option>
+                <option value="mechanic">Mechanic</option>
+                <option value="admin">Administrator</option>
+            </select>
+
+            <p>Name and email are required for customers and mechanics.</p>
+
+            <label for="account-name">Name</label>
+            <input id="account-name" name="name" maxlength="100">
+
+            <label for="account-email">Email</label>
+            <input id="account-email" name="email" type="email" maxlength="255">
+
+            <label for="account-phone">Phone</label>
+            <input id="account-phone" name="phone" type="tel" maxlength="20">
+
+            <label for="account-username">Username</label>
+            <input id="account-username" name="username" maxlength="100" required>
+
+            <label for="account-password">Initial password</label>
+            <input id="account-password" name="password" type="password"
+            autocomplete="new-password" minlength="12" required>
+
+            <button type="submit">Create account</button>
+        </form>
+
+        <p>Removing an account revokes sign-in access and keeps its repair history.</p>
+
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Account type</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for (const account of accounts) { %>
+                        <tr>
+                            <td><%= account.name %></td>
+                            <td><%= account.username %></td>
+                            <td><%= account.role %></td>
+                            <td><%= account.email || "—" %></td>
+                            <td>
+                                <% if (account.role === "admin" && account.id === currentUser.id) { %>
+                                    Current account
+                                <% } else { %>
+                                    <details>
+                                        <summary>Remove account</summary>
+                                        <form method="post"
+                                            action="/admin/accounts/<%= account.role %>/<%= account.id %>/remove">
+                                            <input type="hidden" name="formToken"
+                                            value="<%= adminAccountToken %>">
+                                            <button type="submit">Confirm removal</button>
+                                        </form>
+                                    </details>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
     </section>
 
 </main>

@@ -8,6 +8,12 @@ const multer = require("multer");
 const { randomUUID } = require("node:crypto");
 const { sendEmail } = require("./utils/emailService");
 
+const {
+    validateAccountSession,
+    loadAdminAccounts,
+    registerAdminAccountRoutes
+} = require("./utils/adminAccountRoutes");
+
 const app = express();
 const PORT = 3000;
 
@@ -39,6 +45,8 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 2
     }
 }));
+
+app.use((req, res, next) => validateAccountSession(req, res, next, pool));
 
 // Make the current user available to EJS pages
 app.use((req, res, next) => {
@@ -189,7 +197,7 @@ app.post("/admin/requests/:id/assign", requireRole("admin"), async (req, res) =>
         UPDATE repair_requests SET mechanic_id = $2
         WHERE request_id = $1 AND status <> 'completed'
           AND mechanic_id IS NOT DISTINCT FROM $3
-          AND EXISTS (SELECT 1 FROM mechanics WHERE mechanic_id = $2)
+          AND EXISTS (SELECT 1 FROM mechanic_credentials WHERE mechanic_id = $2)
     `, [req.params.id, mechanicId, previousMechanic || null]);
 
     if (!result.rowCount) {
@@ -268,6 +276,8 @@ app.get("/jobs", requireRole("mechanic"), async (req, res) => {
     }
 });
 
+registerAdminAccountRoutes(app, pool, requireRole);
+
 // Administrator Dashboard
 app.get("/admin", requireRole("admin"), async (req, res) => {
     try {
@@ -286,6 +296,7 @@ app.get("/admin", requireRole("admin"), async (req, res) => {
             SELECT m.mechanic_id, m.name, m.email, m.phone,
                    COUNT(r.request_id) AS assigned_jobs
             FROM mechanics m
+            JOIN mechanic_credentials mc USING (mechanic_id)
             LEFT JOIN repair_requests r
                 ON m.mechanic_id = r.mechanic_id
                 AND r.status <> 'completed'
@@ -293,11 +304,13 @@ app.get("/admin", requireRole("admin"), async (req, res) => {
             ORDER BY m.mechanic_id
         `);
 
+        const accountData = await loadAdminAccounts(req, pool);
+
         res.render("admin", {
             requests: requests.rows,
-            mechanics: mechanics.rows
+            mechanics: mechanics.rows,
+            ...accountData
         });
-
     } catch (err) {
         console.error("Admin dashboard error:", err.message);
         res.status(500).send("Unable to load administrator dashboard.");

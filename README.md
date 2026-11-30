@@ -117,11 +117,13 @@ Administrators can:
 - Assign repair jobs to mechanics
 - Monitor repair progress
 - View mechanic workloads
+- Create and remove mechanics
 
 ### Mechanic
 
 Mechanics can:
 
+Create and remove mechanics
 - Log in to the mechanic interface
 - View available repair jobs
 - Claim available jobs
