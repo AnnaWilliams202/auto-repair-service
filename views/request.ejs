@@ -132,4 +132,22 @@
 
 </main>
 
+<!-- Automatically select service from homepage -->
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedService = params.get("service");
+
+    const serviceOptions = {
+        "oil-change": "Oil Change",
+        "brake-repair": "Brake Repair",
+        "engine-diagnostics": "Engine Diagnostics",
+        "tire-service": "Tire Service"
+    };
+
+    if (Object.prototype.hasOwnProperty.call(serviceOptions, selectedService)) {
+        document.getElementById("issue").value =
+            serviceOptions[selectedService];
+    }
+</script>
+
 <%- include("partials/footer") %>
